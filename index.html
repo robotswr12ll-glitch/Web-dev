@@ -1,615 +1,1819 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>John — Websites for Small Businesses</title>
   <meta name="description" content="Clean, professional websites for small businesses. Fast, mobile-friendly, and priced for real budgets." />
 
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23090a0f'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='%2310b981' font-family='sans-serif' font-weight='800'>J</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23111211' stroke='%23252625' stroke-width='4'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='%2352B79A' font-family='sans-serif' font-weight='700'>J</text></svg>" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            darkBg: '#0A0B0E',
-            darkCard: '#12141A',
-            darkBorder: '#1F2128',
-            mint: '#10B981',
-            mintSoft: '#34D399',
-            mutedText: '#8B92A3'
-          },
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-            mono: ['JetBrains Mono', 'Consolas', 'monospace']
-          }
-        }
-      }
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg: #0A0B0E;
-      --card: #12141A;
-      --border: #1F2128;
-      --mint: #10B981;
-      --mint-soft: #34D399;
+      --bg: #111211;
+      --surface: #181918;
+      --surface-hover: #1E201E;
+      --border: #252625;
+      --border-strong: #323432;
+      --text-primary: #F2F2F0;
+      --text-secondary: #9C9E9B;
+      --text-muted: #686A67;
+      --pill-bg: #1A352E;
+      --pill-border: #327A65;
+      --pill-text: #E6F2EE;
+      --emerald: #52B79A;
+      --ease-optical: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     body {
       background-color: var(--bg);
-      color: #E8EAED;
-      font-family: 'Inter', sans-serif;
+      color: var(--text-primary);
+      line-height: 1.55;
       overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
     }
 
-    .font-mono-code {
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    /* Subtle grain texture */
+    /* Subtle tactile film grain */
     body::before {
       content: '';
       position: fixed;
       inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.022'/%3E%3C/svg%3E");
       pointer-events: none;
       z-index: 999;
+    }
+
+    ::selection {
+      background: var(--pill-bg);
+      color: var(--pill-text);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Dot-matrix surface texture matching reference card */
+    .dot-matrix {
+      background-color: #151615;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+
+    /* Emerald pill badge matching reference */
+    .emerald-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 9px;
+      background-color: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--pill-text);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: transform 0.3s var(--ease-optical), border-color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(17, 18, 17, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-dot {
+      color: var(--emerald);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a {
+      transition: color 0.2s ease, filter 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 8px;
+      background-color: var(--text-primary);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      border: 1px solid var(--text-primary);
+      transition: transform 0.25s var(--ease-optical), background-color 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background-color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 8px;
+      background-color: var(--surface);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      transition: transform 0.25s var(--ease-optical), border-color 0.25s ease, background-color 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--pill-border);
+      background-color: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Optical Word-by-Word Blur Reveal */
+    .blur-word {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(15px);
+      transform: translateY(10px);
+      transition:
+        opacity 0.85s var(--ease-optical),
+        filter 0.95s var(--ease-optical),
+        transform 0.85s var(--ease-optical);
+      will-change: opacity, filter, transform;
+    }
+
+    .blur-word.in {
+      opacity: 1;
+      filter: blur(0px);
+      transform: translateY(0);
+    }
+
+    /* Scroll-triggered section blur reveal */
+    .blur-reveal {
+      opacity: 0;
+      filter: blur(12px);
+      transform: translateY(16px);
+      transition:
+        opacity 0.85s var(--ease-optical),
+        filter 0.95s var(--ease-optical),
+        transform 0.85s var(--ease-optical);
+      will-change: opacity, filter, transform;
+    }
+
+    .blur-reveal.in {
+      opacity: 1;
+      filter: blur(0px);
+      transform: translateY(0);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 84px 0 92px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 5.2vw, 4.35rem);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      color: var(--text-primary);
+      margin-top: 24px;
+    }
+
+    .hero-title .accent {
+      color: var(--emerald);
+    }
+
+    .hero-sub {
+      margin-top: 22px;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 520px;
+    }
+
+    .hero-sub strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      max-width: 440px;
+    }
+
+    .metric-val {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .metric-val span {
+      color: var(--emerald);
+      font-size: 16px;
+      margin-left: 1px;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Reference-inspired Estimate Stage */
+    .stage-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 12px 0;
+    }
+
+    /* Left floating dot-matrix card + overlapping emerald pill */
+    .client-node {
+      position: relative;
+      z-index: 3;
+      margin-right: -34px;
+      margin-top: 48px;
+      flex-shrink: 0;
+    }
+
+    .client-box {
+      width: 156px;
+      height: 156px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+    }
+
+    .client-box svg {
+      width: 46px;
+      height: 46px;
+      color: #848683;
+    }
+
+    .client-pill-btn {
+      position: relative;
+      z-index: 4;
+      margin: -18px auto 0;
+      display: flex;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .client-pill-btn:hover .emerald-pill {
+      transform: translateY(-2px);
+      border-color: var(--emerald);
+    }
+
+    /* Right Estimate Card */
+    .estimate-card {
+      width: 100%;
+      max-width: 375px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 28px 26px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+      position: relative;
+      z-index: 2;
+    }
+
+    .estimate-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .estimate-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .estimate-num {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .estimate-bill-label {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .estimate-bill-to {
+      margin-top: 4px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: filter 0.3s ease, opacity 0.3s ease;
+    }
+
+    /* Tier switcher tabs inside card */
+    .tier-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 18px;
+      padding: 4px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .tier-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 6px 4px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .tier-tab.active {
+      background-color: var(--surface-hover);
+      color: var(--emerald);
+      border: 1px solid var(--border);
+    }
+
+    .estimate-divider {
+      height: 1px;
+      background-color: var(--border);
+      margin: 18px 0;
+    }
+
+    .estimate-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      transition: filter 0.3s ease, opacity 0.3s ease;
+    }
+
+    .estimate-lines.swapping,
+    .estimate-bill-to.swapping {
+      filter: blur(6px);
+      opacity: 0.35;
+    }
+
+    .estimate-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      color: #D2D4D0;
+    }
+
+    .estimate-row span:last-child {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-secondary);
+    }
+
+    .estimate-total {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-top: 16px;
+      margin-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .estimate-total-label {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .estimate-total-val {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Signature Gaussian-blurred footer note from reference image */
+    .estimate-blur-note {
+      margin-top: 22px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #8E908D;
+      filter: blur(4.2px);
+      opacity: 0.82;
+      user-select: none;
+      cursor: pointer;
+      transition: filter 0.45s var(--ease-optical), opacity 0.45s ease, color 0.3s ease;
+    }
+
+    .estimate-card:hover .estimate-blur-note,
+    .estimate-blur-note:hover {
+      filter: blur(0px);
+      opacity: 1;
+      color: var(--emerald);
+    }
+
+    /* Marquee Strip */
+    .marquee-bar {
+      border-bottom: 1px solid var(--border);
+      background-color: #141514;
+      padding: 15px 0;
+      overflow: hidden;
     }
 
     @keyframes marqueeScroll {
       0% { transform: translateX(0%); }
       100% { transform: translateX(-50%); }
     }
-    .animate-marquee {
+
+    .marquee-track {
       display: flex;
       width: max-content;
-      animation: marqueeScroll 30s linear infinite;
+      animation: marqueeScroll 32s linear infinite;
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
     }
-    .animate-marquee:hover {
+
+    .marquee-track:hover {
       animation-play-state: paused;
     }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal.in {
-      opacity: 1;
-      transform: translateY(0);
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+      padding-right: 28px;
     }
 
-    ::-webkit-scrollbar {
-      width: 6px;
+    .marquee-sep {
+      color: var(--emerald);
+      opacity: 0.65;
     }
-    ::-webkit-scrollbar-track {
-      background: #0A0B0E;
+
+    /* Scroll-Scrubbed Rack Focus Band */
+    .focus-band {
+      padding: 96px 0;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg);
     }
-    ::-webkit-scrollbar-thumb {
-      background: #1F2128;
-      border-radius: 3px;
+
+    .focus-lines {
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #10B981;
+
+    .focus-line {
+      font-size: clamp(1.45rem, 3.1vw, 2.35rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      color: var(--text-primary);
+      will-change: filter, opacity;
+      transition: color 0.2s ease;
+    }
+
+    /* Section Header Pattern */
+    .section {
+      padding: 96px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--emerald);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 14px;
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      width: 20px;
+      height: 1px;
+      background-color: var(--emerald);
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3.4vw, 2.5rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      margin-top: 12px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 540px;
+    }
+
+    /* Services Hairline Grid */
+    .services-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .service-cell {
+      background-color: var(--surface);
+      padding: 34px 32px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.25s ease;
+    }
+
+    .service-cell:hover {
+      background-color: var(--surface-hover);
+    }
+
+    .service-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .service-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background-color: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--pill-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .service-idx {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .service-cell h3 {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .service-cell p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* Work Showcase Grid */
+    .work-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.3s ease, transform 0.3s var(--ease-optical);
+    }
+
+    .project-card:hover {
+      border-color: var(--pill-border);
+      transform: translateY(-2px);
+    }
+
+    .project-media {
+      height: 210px;
+      background-color: #141514;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s var(--ease-optical), filter 0.4s ease;
+    }
+
+    .project-card:hover .project-media img {
+      transform: scale(1.03);
+    }
+
+    .project-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .project-body {
+      padding: 26px 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .project-head h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .project-tag {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--pill-text);
+      white-space: nowrap;
+    }
+
+    .project-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .project-link {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--emerald);
+      transition: color 0.2s ease;
+    }
+
+    .project-link:hover {
+      color: var(--text-primary);
+    }
+
+    /* Pricing Grid */
+    .pricing-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .price-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: border-color 0.3s ease;
+    }
+
+    .price-card.featured {
+      border-color: var(--pill-border);
+      background-color: #1A1C1B;
+    }
+
+    .popular-pill {
+      position: absolute;
+      top: -13px;
+      left: 28px;
+      padding: 4px 12px;
+      border-radius: 7px;
+      background-color: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--pill-text);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    .price-name {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .price-amount {
+      margin-top: 10px;
+      margin-bottom: 24px;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .price-amount span {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .price-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      font-size: 14px;
+      color: var(--text-secondary);
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .price-list li svg {
+      width: 16px;
+      height: 16px;
+      color: var(--emerald);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .price-card .btn-primary,
+    .price-card .btn-secondary {
+      margin-top: 28px;
+      width: 100%;
+      justify-content: center;
+      padding: 11px 18px;
+    }
+
+    .pricing-footnote {
+      margin-top: 28px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .pricing-footnote a {
+      color: var(--emerald);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Process Grid */
+    .process-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .process-step {
+      background-color: var(--surface);
+      padding: 28px 24px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-num {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--emerald);
+      margin-bottom: 16px;
+    }
+
+    .process-step h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .process-step p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* About Grid */
+    .about-grid {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .about-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .about-copy .lead {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    .specs-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+    }
+
+    .specs-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--emerald);
+      margin-bottom: 16px;
+    }
+
+    .spec-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .spec-row span:first-child {
+      color: var(--text-primary);
+    }
+
+    .spec-row span:last-child {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding: 96px 0;
+    }
+
+    .contact-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 48px;
+    }
+
+    .contact-grid {
+      margin-top: 36px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+
+    .social-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .social-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      border-radius: 10px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .social-row:hover {
+      border-color: var(--pill-border);
+      background-color: var(--surface-hover);
+    }
+
+    .social-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .social-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+    }
+
+    .social-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: block;
+    }
+
+    .social-handle {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .email-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .email-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .email-raw {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      user-select: all;
+    }
+
+    .email-note {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stage-wrap {
+        justify-content: flex-start;
+        margin-top: 12px;
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .services-grid,
+      .work-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .client-node {
+        display: none;
+      }
+
+      .estimate-card {
+        max-width: 100%;
+      }
+
+      .contact-card {
+        padding: 28px 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .blur-word,
+      .blur-reveal {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .marquee-track {
+        animation: none;
+      }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-mint selection:text-black relative">
+<body>
 
-  <!-- Header Navigation -->
-  <header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-full max-w-4xl px-4">
-    <nav id="nav" class="flex items-center justify-between px-4 py-2.5 rounded-full bg-darkBg/80 backdrop-blur-md border border-darkBorder/80 shadow-lg">
-      <a href="#home" class="flex items-center space-x-2 pl-2 pr-4 border-r border-darkBorder font-bold text-base tracking-tight text-white">
-        <span>John</span><span class="text-mint">.</span>
+  <!-- Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <span>John<span class="brand-dot">.</span></span>
       </a>
 
-      <!-- Desktop Nav -->
-      <div class="hidden sm:flex items-center space-x-1 font-medium text-xs text-mutedText">
-        <a href="#services" class="px-3 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition-colors">Services</a>
-        <a href="#work" class="px-3 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition-colors">Work</a>
-        <a href="#pricing" class="px-3 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition-colors">Pricing</a>
-        <a href="#process" class="px-3 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition-colors">Process</a>
-        <a href="#contact" class="px-3 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition-colors">Contact</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn-primary">Get a Quote</a>
       </div>
-
-      <!-- CTA -->
-      <a href="#contact" class="px-4 py-1.5 rounded-full bg-mint text-darkBg font-semibold text-xs hover:bg-mintSoft transition-all">
-        Get a Quote
-      </a>
-    </nav>
+    </div>
   </header>
 
-  <main class="flex-1">
+  <main>
 
     <!-- HERO SECTION -->
-    <section id="home" class="min-h-screen pt-36 pb-20 px-4 max-w-6xl mx-auto flex flex-col justify-center relative z-10">
-      <div class="space-y-8">
-        
-        <!-- Availability Badge -->
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-mint/5 border border-mint/20 text-mintSoft text-xs font-medium">
-          <span class="w-1.5 h-1.5 rounded-full bg-mint"></span>
-          <span>Accepting new projects</span>
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+
+        <!-- Left Column: Copy -->
+        <div>
+          <div class="emerald-pill blur-reveal">
+            <span class="status-dot"></span>
+            <span>Accepting new projects</span>
+          </div>
+
+          <h1 class="hero-title" id="heroHeadline">
+            Your business,<br />
+            <span class="accent">professionally online.</span>
+          </h1>
+
+          <p class="hero-sub" id="heroSub">
+            I'm <strong>John</strong> — I build clean, fast websites for small businesses that need to look established without paying agency prices. Delivered in days, built to last.
+          </p>
+
+          <div class="hero-cta-row blur-reveal" style="transition-delay: 0.45s;">
+            <a href="#pricing" class="btn-primary">
+              <span>View Pricing</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#work" class="btn-secondary">
+              <span>See Recent Work</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics blur-reveal" style="transition-delay: 0.55s;">
+            <div>
+              <div class="metric-val mono">5-7<span>d</span></div>
+              <div class="metric-label">Delivery Time</div>
+            </div>
+            <div>
+              <div class="metric-val mono">100<span>%</span></div>
+              <div class="metric-label">Mobile Ready</div>
+            </div>
+            <div>
+              <div class="metric-val mono">&lt;24<span>h</span></div>
+              <div class="metric-label">Response</div>
+            </div>
+          </div>
         </div>
 
-        <!-- Headline -->
-        <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.1] max-w-4xl">
-          Your business,<br class="hidden sm:inline" />
-          <span class="text-mintSoft">professionally online.</span>
-        </h1>
-
-        <!-- Subheading -->
-        <p class="text-base sm:text-lg text-mutedText leading-relaxed max-w-2xl">
-          I'm <strong class="text-white">John</strong> — I build clean, fast websites for small businesses that need to look established without paying agency prices. Delivered in days, built to last.
-        </p>
-
-        <!-- CTA Buttons -->
-        <div class="flex flex-wrap items-center gap-4 pt-2">
-          <a href="#pricing" class="px-6 py-3 rounded-full bg-mint text-darkBg font-semibold text-sm hover:bg-mintSoft hover:-translate-y-0.5 transition-all flex items-center gap-2">
-            <span>View Pricing</span>
-            <i class="fa-solid fa-arrow-right text-xs"></i>
-          </a>
-          <a href="#work" class="px-6 py-3 rounded-full bg-darkCard border border-darkBorder text-white font-medium text-sm hover:border-mint/30 hover:bg-white/5 hover:-translate-y-0.5 transition-all flex items-center gap-2">
-            <i class="fa-solid fa-eye text-mintSoft"></i>
-            <span>See Recent Work</span>
-          </a>
-        </div>
-
-        <!-- Trust Indicators -->
-        <div class="grid grid-cols-3 gap-8 pt-12 border-t border-darkBorder/60 max-w-lg">
-          <div>
-            <div class="text-2xl sm:text-3xl font-bold text-white font-mono">5-7<span class="text-mint text-lg">d</span></div>
-            <div class="text-xs text-mutedText mt-1">Delivery Time</div>
+        <!-- Right Column: Reference-Style Interactive Scope Card -->
+        <div class="stage-wrap blur-reveal" style="transition-delay: 0.3s;">
+          <!-- Left floating dot-matrix card + emerald pill -->
+          <div class="client-node">
+            <div class="client-box dot-matrix" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16h-6v-4a2 2 0 0 0-4 0v4H4zm4-13v2h2V8H8zm6 0v2h2V8h-2zM8 12v2h2v-2H8zm6 0v2h2v-2h-2z"/>
+              </svg>
+            </div>
+            <div class="client-pill-btn" id="cycleClientBtn" title="Click to preview business types">
+              <span class="emerald-pill" id="clientPillText">Your business</span>
+            </div>
           </div>
-          <div>
-            <div class="text-2xl sm:text-3xl font-bold text-white font-mono">100<span class="text-mint text-lg">%</span></div>
-            <div class="text-xs text-mutedText mt-1">Mobile Ready</div>
-          </div>
-          <div>
-            <div class="text-2xl sm:text-3xl font-bold text-white font-mono">&lt;24<span class="text-mint text-lg">h</span></div>
-            <div class="text-xs text-mutedText mt-1">Response</div>
+
+          <!-- Right Estimate Card -->
+          <div class="estimate-card">
+            <div class="estimate-header">
+              <span class="estimate-title">ESTIMATE</span>
+              <span class="estimate-num mono" id="estimateCode">#0142</span>
+            </div>
+
+            <div class="estimate-bill-label">Prepared for</div>
+            <div class="estimate-bill-to" id="estimateRecipient">Your business</div>
+
+            <!-- Interactive Tier Selector -->
+            <div class="tier-tabs" role="tablist" aria-label="Preview pricing package">
+              <button type="button" class="tier-tab" data-tier="landing">Landing</button>
+              <button type="button" class="tier-tab active" data-tier="business">Business</button>
+              <button type="button" class="tier-tab" data-tier="redesign">Redesign</button>
+            </div>
+
+            <div class="estimate-divider"></div>
+
+            <div class="estimate-lines" id="estimateLines">
+              <div class="estimate-row">
+                <span>Custom design (up to 5 pages)</span>
+                <span>$250</span>
+              </div>
+              <div class="estimate-row">
+                <span>Mobile + speed optimization</span>
+                <span>$100</span>
+              </div>
+              <div class="estimate-row">
+                <span>SEO, forms &amp; 2-wk support</span>
+                <span>$50</span>
+              </div>
+            </div>
+
+            <div class="estimate-total">
+              <span class="estimate-total-label">Total</span>
+              <span class="estimate-total-val mono" id="estimateTotal">$400</span>
+            </div>
+
+            <!-- Gaussian-blurred footer note (sharpens on hover) -->
+            <div class="estimate-blur-note" title="Hover to sharpen">
+              Built by John · 5–7 day delivery
+            </div>
           </div>
         </div>
 
       </div>
     </section>
 
-    <!-- Client Type Marquee -->
-    <div class="py-5 bg-darkCard/40 border-y border-darkBorder/60 overflow-hidden relative z-10" aria-hidden="true">
-      <div class="animate-marquee font-mono text-xs text-mutedText uppercase tracking-wider space-x-10">
-        <span>Restaurants</span><span class="text-mint/50">•</span>
-        <span>Coffee Shops</span><span class="text-mint/50">•</span>
-        <span>Fitness Studios</span><span class="text-mint/50">•</span>
-        <span>Consultants</span><span class="text-mint/50">•</span>
-        <span>Salons</span><span class="text-mint/50">•</span>
-        <span>Local Services</span><span class="text-mint/50">•</span>
-        <span>Real Estate</span><span class="text-mint/50">•</span>
-        <span>Restaurants</span><span class="text-mint/50">•</span>
-        <span>Coffee Shops</span><span class="text-mint/50">•</span>
-        <span>Fitness Studios</span><span class="text-mint/50">•</span>
-        <span>Consultants</span><span class="text-mint/50">•</span>
-        <span>Salons</span><span class="text-mint/50">•</span>
-        <span>Local Services</span><span class="text-mint/50">•</span>
-        <span>Real Estate</span><span class="text-mint/50">•</span>
+    <!-- CLIENT TYPE MARQUEE -->
+    <div class="marquee-bar" aria-hidden="true">
+      <div class="marquee-track mono">
+        <div class="marquee-item">
+          <span>Restaurants</span><span class="marquee-sep">•</span>
+          <span>Coffee Shops</span><span class="marquee-sep">•</span>
+          <span>Fitness Studios</span><span class="marquee-sep">•</span>
+          <span>Consultants</span><span class="marquee-sep">•</span>
+          <span>Salons</span><span class="marquee-sep">•</span>
+          <span>Local Services</span><span class="marquee-sep">•</span>
+          <span>Real Estate</span><span class="marquee-sep">•</span>
+        </div>
+        <div class="marquee-item">
+          <span>Restaurants</span><span class="marquee-sep">•</span>
+          <span>Coffee Shops</span><span class="marquee-sep">•</span>
+          <span>Fitness Studios</span><span class="marquee-sep">•</span>
+          <span>Consultants</span><span class="marquee-sep">•</span>
+          <span>Salons</span><span class="marquee-sep">•</span>
+          <span>Local Services</span><span class="marquee-sep">•</span>
+          <span>Real Estate</span><span class="marquee-sep">•</span>
+        </div>
       </div>
     </div>
 
-    <!-- SERVICES SECTION -->
-    <section id="services" class="py-24 px-4 max-w-6xl mx-auto relative z-10">
-      <div class="reveal mb-14">
-        <div class="flex items-center gap-2 font-mono text-xs text-mint uppercase tracking-widest mb-3">
-          <span class="w-6 h-px bg-mint"></span>
-          <span>Services</span>
+    <!-- SCROLL-SCRUBBED RACK-FOCUS MANIFESTO -->
+    <section class="focus-band" aria-label="Philosophy">
+      <div class="container">
+        <div class="section-eyebrow mono">Philosophy</div>
+        <div class="focus-lines" id="rackFocusLines">
+          <div class="focus-line">Big agencies charge thousands and take months.</div>
+          <div class="focus-line">DIY builders look generic.</div>
+          <div class="focus-line">I build custom sites that look established,</div>
+          <div class="focus-line">work fast on every phone,</div>
+          <div class="focus-line">and launch in days—not quarters.</div>
         </div>
-        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">What I can build for you</h2>
-        <p class="text-sm text-mutedText mt-3 max-w-xl">Focused services for businesses that need results, not technical jargon.</p>
       </div>
+    </section>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        
-        <div class="reveal rounded-2xl bg-darkCard border border-darkBorder p-8 hover:border-mint/30 transition-all group">
-          <div class="w-11 h-11 rounded-lg bg-mint/5 border border-mint/20 flex items-center justify-center text-mintSoft mb-6 group-hover:scale-105 transition-transform">
-            <i class="fa-solid fa-store text-base"></i>
-          </div>
-          <h3 class="text-lg font-bold text-white mb-2">New Business Website</h3>
-          <p class="text-sm text-mutedText leading-relaxed">
-            Complete website from scratch. Your branding, contact forms, Google Maps, social links. Ready for customers in under a week.
-          </p>
+    <!-- SERVICES SECTION -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="blur-reveal">
+          <div class="section-eyebrow mono">01 / Services</div>
+          <h2 class="section-title">What I can build for you</h2>
+          <p class="section-desc">Focused services for businesses that need results, not technical jargon.</p>
         </div>
 
-        <div class="reveal rounded-2xl bg-darkCard border border-darkBorder p-8 hover:border-mint/30 transition-all group">
-          <div class="w-11 h-11 rounded-lg bg-mint/5 border border-mint/20 flex items-center justify-center text-mintSoft mb-6 group-hover:scale-105 transition-transform">
-            <i class="fa-solid fa-refresh text-base"></i>
+        <div class="services-grid blur-reveal">
+          <div class="service-cell">
+            <div class="service-top">
+              <div class="service-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              </div>
+              <span class="service-idx mono">01</span>
+            </div>
+            <h3>New Business Website</h3>
+            <p>Complete website from scratch. Your branding, contact forms, Google Maps, social links. Ready for customers in under a week.</p>
           </div>
-          <h3 class="text-lg font-bold text-white mb-2">Website Redesign</h3>
-          <p class="text-sm text-mutedText leading-relaxed">
-            Your site works but looks dated? I'll modernize the design, improve speed, and optimize for mobile — without losing your content.
-          </p>
-        </div>
 
-        <div class="reveal rounded-2xl bg-darkCard border border-darkBorder p-8 hover:border-mint/30 transition-all group">
-          <div class="w-11 h-11 rounded-lg bg-mint/5 border border-mint/20 flex items-center justify-center text-mintSoft mb-6 group-hover:scale-105 transition-transform">
-            <i class="fa-solid fa-mobile-screen text-base"></i>
+          <div class="service-cell">
+            <div class="service-top">
+              <div class="service-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+              </div>
+              <span class="service-idx mono">02</span>
+            </div>
+            <h3>Website Redesign</h3>
+            <p>Your site works but looks dated? I'll modernize the design, improve speed, and optimize for mobile — without losing your content.</p>
           </div>
-          <h3 class="text-lg font-bold text-white mb-2">Mobile & Speed Fix</h3>
-          <p class="text-sm text-mutedText leading-relaxed">
-            Most customers browse on phones. If your site is hard to use or slow to load, I'll fix it. Quick turnaround, immediate improvement.
-          </p>
-        </div>
 
-        <div class="reveal rounded-2xl bg-darkCard border border-darkBorder p-8 hover:border-mint/30 transition-all group">
-          <div class="w-11 h-11 rounded-lg bg-mint/5 border border-mint/20 flex items-center justify-center text-mintSoft mb-6 group-hover:scale-105 transition-transform">
-            <i class="fa-solid fa-bullhorn text-base"></i>
+          <div class="service-cell">
+            <div class="service-top">
+              <div class="service-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              </div>
+              <span class="service-idx mono">03</span>
+            </div>
+            <h3>Mobile &amp; Speed Fix</h3>
+            <p>Most customers browse on phones. If your site is hard to use or slow to load, I'll fix it. Quick turnaround, immediate improvement.</p>
           </div>
-          <h3 class="text-lg font-bold text-white mb-2">Landing Page</h3>
-          <p class="text-sm text-mutedText leading-relaxed">
-            One focused page for a specific offer or campaign. Built to turn visitors into customers. Fast to launch, easy to update.
-          </p>
-        </div>
 
+          <div class="service-cell">
+            <div class="service-top">
+              <div class="service-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+              <span class="service-idx mono">04</span>
+            </div>
+            <h3>Landing Page</h3>
+            <p>One focused page for a specific offer or campaign. Built to turn visitors into customers. Fast to launch, easy to update.</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- WORK / SHOWCASE SECTION -->
-    <section id="work" class="py-24 px-4 max-w-6xl mx-auto border-t border-darkBorder/60 relative z-10">
-      <div class="reveal mb-12">
-        <div class="flex items-center gap-2 font-mono text-xs text-mint uppercase tracking-widest mb-3">
-          <span class="w-6 h-px bg-mint"></span>
-          <span>Recent Work</span>
-        </div>
-        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Businesses I've helped</h2>
-        <p class="text-sm text-mutedText mt-3">Real projects, live on the web.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5" id="workGrid">
-        
-        <!-- Project 1 -->
-        <div class="project-card reveal rounded-2xl bg-darkCard border border-darkBorder overflow-hidden hover:border-mint/30 transition-all flex flex-col">
-          <div class="h-44 bg-darkBg border-b border-darkBorder relative">
-            <img src="photo1.png" alt="Project preview" class="w-full h-full object-cover" onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\'w-full h-full flex items-center justify-center\'><i class=\'fa-solid fa-image text-2xl text-mutedText\'></i></div>';" />
-          </div>
-          <div class="p-6 flex-1 flex flex-col">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="text-lg font-bold text-white">Epiphany Crash</h3>
-              <span class="text-xs font-mono text-mintSoft bg-mint/5 px-2 py-1 rounded">Web App</span>
-            </div>
-            <p class="text-sm text-mutedText leading-relaxed flex-1">
-              Interactive assessment platform with user accounts and admin dashboard for viewing customer responses.
-            </p>
-            <a href="https://robotswr12ll-glitch.github.io/Epiphany-Crash/" target="_blank" rel="noreferrer" class="mt-4 pt-4 border-t border-darkBorder/60 inline-flex items-center gap-2 text-sm font-medium text-mintSoft hover:text-white transition-colors">
-              <span>View Live Site</span>
-              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-            </a>
-          </div>
+    <section id="work" class="section">
+      <div class="container">
+        <div class="blur-reveal">
+          <div class="section-eyebrow mono">02 / Recent Work</div>
+          <h2 class="section-title">Businesses I've helped</h2>
+          <p class="section-desc">Real projects, live on the web.</p>
         </div>
 
-        <!-- Project 2 -->
-        <div class="project-card reveal rounded-2xl bg-darkCard border border-darkBorder overflow-hidden hover:border-mint/30 transition-all flex flex-col">
-          <div class="h-44 bg-darkBg border-b border-darkBorder relative">
-            <img src="photo2.png" alt="Project preview" class="w-full h-full object-cover" onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\'w-full h-full flex items-center justify-center\'><i class=\'fa-solid fa-image text-2xl text-mutedText\'></i></div>';" />
-          </div>
-          <div class="p-6 flex-1 flex flex-col">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="text-lg font-bold text-white">Kurasu Kyoto</h3>
-              <span class="text-xs font-mono text-mintSoft bg-mint/5 px-2 py-1 rounded">Business Site</span>
-            </div>
-            <p class="text-sm text-mutedText leading-relaxed flex-1">
-              Minimalist storefront for a retail brand. Optimized for mobile shoppers with fast loading times.
-            </p>
-            <a href="https://kurasu-kyot0-template.vercel.app/" target="_blank" rel="noreferrer" class="mt-4 pt-4 border-t border-darkBorder/60 inline-flex items-center gap-2 text-sm font-medium text-mintSoft hover:text-white transition-colors">
-              <span>View Live Site</span>
-              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-            </a>
-          </div>
-        </div>
+        <div class="work-grid" id="workGrid">
 
-        <!-- Project 3 -->
-        <div class="project-card reveal rounded-2xl bg-darkCard border border-darkBorder overflow-hidden hover:border-mint/30 transition-all flex flex-col">
-          <div class="h-44 bg-darkBg border-b border-darkBorder relative">
-            <img src="photo4.png" alt="Project preview" class="w-full h-full object-cover" onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\'w-full h-full flex items-center justify-center\'><i class=\'fa-solid fa-image text-2xl text-mutedText\'></i></div>';" />
-          </div>
-          <div class="p-6 flex-1 flex flex-col">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="text-lg font-bold text-white">Team Agenda</h3>
-              <span class="text-xs font-mono text-mintSoft bg-mint/5 px-2 py-1 rounded">Business Tool</span>
+          <!-- Project 1 (photo1.png) -->
+          <article class="project-card blur-reveal">
+            <div class="project-media dot-matrix">
+              <img src="photo1.png" alt="Epiphany Crash preview" onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\'project-fallback mono\'><span>photo1.png</span></div>';" />
             </div>
-            <p class="text-sm text-mutedText leading-relaxed flex-1">
-              Booking and scheduling system with role-based access for managers and staff. Real-time notifications.
-            </p>
-            <a href="https://agenda-app-production-dae2.up.railway.app/" target="_blank" rel="noreferrer" class="mt-4 pt-4 border-t border-darkBorder/60 inline-flex items-center gap-2 text-sm font-medium text-mintSoft hover:text-white transition-colors">
-              <span>View Live Site</span>
-              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-            </a>
-          </div>
-        </div>
+            <div class="project-body">
+              <div class="project-head">
+                <h3>Epiphany Crash</h3>
+                <span class="project-tag mono">Web App</span>
+              </div>
+              <p class="project-desc">
+                Interactive assessment platform with user accounts and admin dashboard for viewing customer responses.
+              </p>
+              <a href="https://robotswr12ll-glitch.github.io/Epiphany-Crash/" target="_blank" rel="noreferrer" class="project-link">
+                <span>View Live Site</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+            </div>
+          </article>
 
-        <!-- Project 4 -->
-        <div class="project-card reveal rounded-2xl bg-darkCard border border-darkBorder overflow-hidden hover:border-mint/30 transition-all flex flex-col">
-          <div class="h-44 bg-darkBg border-b border-darkBorder relative">
-            <img src="photo4.png" alt="Project preview" class="w-full h-full object-cover" onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\'w-full h-full flex items-center justify-center\'><i class=\'fa-solid fa-image text-2xl text-mutedText\'></i></div>';" />
-          </div>
-          <div class="p-6 flex-1 flex flex-col">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="text-lg font-bold text-white">CourtSide</h3>
-              <span class="text-xs font-mono text-mintSoft bg-mint/5 px-2 py-1 rounded">Booking System</span>
+          <!-- Project 2 (photo2.png) -->
+          <article class="project-card blur-reveal">
+            <div class="project-media dot-matrix">
+              <img src="photo2.png" alt="Kurasu Kyoto preview" onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\'project-fallback mono\'><span>photo2.png</span></div>';" />
             </div>
-            <p class="text-sm text-mutedText leading-relaxed flex-1">
-              Sports facility booking platform with automatic facility assignment, real-time availability, and admin dashboard for managing reservations.
-            </p>
-            <a href="https://YOUR-COURTSIDE-URL.railway.app/" target="_blank" rel="noreferrer" class="mt-4 pt-4 border-t border-darkBorder/60 inline-flex items-center gap-2 text-sm font-medium text-mintSoft hover:text-white transition-colors">
-              <span>View Live Site</span>
-              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-            </a>
-          </div>
+            <div class="project-body">
+              <div class="project-head">
+                <h3>Kurasu Kyoto</h3>
+                <span class="project-tag mono">Business Site</span>
+              </div>
+              <p class="project-desc">
+                Minimalist storefront for a retail brand. Optimized for mobile shoppers with fast loading times.
+              </p>
+              <a href="https://kurasu-kyot0-template.vercel.app/" target="_blank" rel="noreferrer" class="project-link">
+                <span>View Live Site</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 3 (photo4.png) -->
+          <article class="project-card blur-reveal">
+            <div class="project-media dot-matrix">
+              <img src="photo3.png" alt="Team Agenda preview" onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\'project-fallback mono\'><span>photo4.png</span></div>';" />
+            </div>
+            <div class="project-body">
+              <div class="project-head">
+                <h3>Team Agenda</h3>
+                <span class="project-tag mono">Business Tool</span>
+              </div>
+              <p class="project-desc">
+                Booking and scheduling system with role-based access for managers and staff. Real-time notifications.
+              </p>
+              <a href="https://agenda-app-production-dae2.up.railway.app/" target="_blank" rel="noreferrer" class="project-link">
+                <span>View Live Site</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 4 (photo4.png) -->
+          <article class="project-card blur-reveal">
+            <div class="project-media dot-matrix">
+              <img src="photo4.png" alt="CourtSide preview" onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\'project-fallback mono\'><span>photo4.png</span></div>';" />
+            </div>
+            <div class="project-body">
+              <div class="project-head">
+                <h3>CourtSide</h3>
+                <span class="project-tag mono">Booking System</span>
+              </div>
+              <p class="project-desc">
+                Sports facility booking platform with automatic facility assignment, real-time availability, and admin dashboard for managing reservations.
+              </p>
+              <a href="https://YOUR-COURTSIDE-URL.railway.app/" target="_blank" rel="noreferrer" class="project-link">
+                <span>View Live Site</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+            </div>
+          </article>
+          <!-- Project 5 (photo5.png) -->
+          <article class="project-card blur-reveal">
+            <div class="project-media dot-matrix">
+              <img src="photo5.png" alt="Stock & Co preview" onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\'project-fallback mono\'><span>photo5.png</span></div>';" />
+            </div>
+            <div class="project-body">
+              <div class="project-head">
+                <h3>Stock & Co</h3>
+                <span class="project-tag mono">Inventory System</span>
+              </div>
+              <p class="project-desc">
+                Full inventory management system for a grocery store — customer-facing shop with cart and checkout, plus a hidden admin panel for tracking stock levels, restocking, and managing the product catalog in real time.
+              </p>
+              <a href="https://stock-and-co.vercel.app/" target="_blank" rel="noreferrer" class="project-link">
+                <span>View Live Site</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- PRICING SECTION -->
-    <section id="pricing" class="py-24 px-4 max-w-6xl mx-auto border-t border-darkBorder/60 relative z-10">
-      <div class="reveal mb-14">
-        <div class="flex items-center gap-2 font-mono text-xs text-mint uppercase tracking-widest mb-3">
-          <span class="w-6 h-px bg-mint"></span>
-          <span>Pricing</span>
-        </div>
-        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Simple, honest pricing</h2>
-        <p class="text-sm text-mutedText mt-3 max-w-xl">No hidden fees. You know exactly what you're paying before we start.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        
-        <!-- Landing Page -->
-        <div class="reveal rounded-2xl bg-darkCard border border-darkBorder p-8 flex flex-col">
-          <h3 class="text-lg font-bold text-white mb-1">Landing Page</h3>
-          <div class="text-3xl font-bold text-white font-mono mb-6">$150<span class="text-sm text-mutedText font-normal"> one-time</span></div>
-          <ul class="text-sm text-mutedText space-y-3 flex-1">
-            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-mintSoft mt-1 text-xs"></i> One-page website</li>
-            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-mintSoft mt-1 text-xs"></i> Mobile-responsive design</li>
-            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-mintSoft mt-1 text-xs"></i> Contact form setup</li>
-            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-mintSoft mt-1 text-xs"></i> Basic SEO</li>
-            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-mintSoft mt-1 text-xs"></i> 3-day delivery</li>
-          </ul>
-          <a href="#contact" class="mt-8 px-6 py-3 rounded-full bg-darkBg border border-darkBorder text-white font-medium text-sm hover:border-mint/30 transition-all text-center">Get Started</a>
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="blur-reveal">
+          <div class="section-eyebrow mono">03 / Pricing</div>
+          <h2 class="section-title">Simple, honest pricing</h2>
+          <p class="section-desc">No hidden fees. You know exactly what you're paying before we start.</p>
         </div>
 
-        <!-- Business Website (Featured) -->
-        <div class="reveal rounded-2xl bg-darkCard border-2 border-mint/50 p-8 flex flex-col relative">
-          <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-mint text-darkBg text-xs font-bold">POPULAR</div>
-          <h3 class="text-lg font-bold text-white mb-1">Business Website</h3>
-          <div class="text-3xl font-bold text-white font-mono mb-6">$400<span class="text-sm text-mutedText font-normal"> one-time</span></div>
-          <ul class="text-sm text-mutedText space-y-3 flex-1">
-            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-mintSoft mt-1 text-xs"></i> Up to 5 pages</li>
-            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-mintSoft mt-1 text-xs"></i> Custom design</li>
-            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-mintSoft mt-1 text-xs"></i> Mobile + tablet optimized</li>
-            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-mintSoft mt-1 text-xs"></i> Contact forms & maps</li>
-            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-mintSoft mt-1 text-xs"></i> Social media integration</li>
-            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-mintSoft mt-1 text-xs"></i> SEO + analytics setup</li>
-            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-mintSoft mt-1 text-xs"></i> 5-7 day delivery</li>
-            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-mintSoft mt-1 text-xs"></i> 2 weeks free support</li>
-          </ul>
-          <a href="#contact" class="mt-8 px-6 py-3 rounded-full bg-mint text-darkBg font-semibold text-sm hover:bg-mintSoft transition-all text-center">Get Started</a>
+        <div class="pricing-grid">
+
+          <!-- Landing Page -->
+          <div class="price-card blur-reveal">
+            <div class="price-name">Landing Page</div>
+            <div class="price-amount mono">$150 <span>one-time</span></div>
+            <ul class="price-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>One-page website</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Mobile-responsive design</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Contact form setup</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Basic SEO</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>3-day delivery</li>
+            </ul>
+            <a href="#contact" class="btn-secondary">Get Started</a>
+          </div>
+
+          <!-- Business Website (Featured) -->
+          <div class="price-card featured blur-reveal">
+            <div class="popular-pill mono">POPULAR</div>
+            <div class="price-name">Business Website</div>
+            <div class="price-amount mono">$400 <span>one-time</span></div>
+            <ul class="price-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Up to 5 pages</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Custom design</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Mobile + tablet optimized</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Contact forms &amp; maps</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Social media integration</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>SEO + analytics setup</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>5-7 day delivery</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>2 weeks free support</li>
+            </ul>
+            <a href="#contact" class="btn-primary">Get Started</a>
+          </div>
+
+          <!-- Redesign or Fix -->
+          <div class="price-card blur-reveal">
+            <div class="price-name">Redesign or Fix</div>
+            <div class="price-amount mono">$250 <span>starting</span></div>
+            <ul class="price-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Modernize existing site</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Mobile responsiveness fix</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Speed optimization</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Content updates</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Quick turnaround</li>
+            </ul>
+            <a href="#contact" class="btn-secondary">Get a Quote</a>
+          </div>
+
         </div>
 
-        <!-- Redesign -->
-        <div class="reveal rounded-2xl bg-darkCard border border-darkBorder p-8 flex flex-col">
-          <h3 class="text-lg font-bold text-white mb-1">Redesign or Fix</h3>
-          <div class="text-3xl font-bold text-white font-mono mb-6">$250<span class="text-sm text-mutedText font-normal"> starting</span></div>
-          <ul class="text-sm text-mutedText space-y-3 flex-1">
-            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-mintSoft mt-1 text-xs"></i> Modernize existing site</li>
-            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-mintSoft mt-1 text-xs"></i> Mobile responsiveness fix</li>
-            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-mintSoft mt-1 text-xs"></i> Speed optimization</li>
-            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-mintSoft mt-1 text-xs"></i> Content updates</li>
-            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-mintSoft mt-1 text-xs"></i> Quick turnaround</li>
-          </ul>
-          <a href="#contact" class="mt-8 px-6 py-3 rounded-full bg-darkBg border border-darkBorder text-white font-medium text-sm hover:border-mint/30 transition-all text-center">Get a Quote</a>
-        </div>
-
-      </div>
-
-      <div class="reveal mt-10 text-center">
-        <p class="text-sm text-mutedText">Need something custom? <a href="#contact" class="text-mintSoft hover:underline">Message me</a> — I'll give you a straight answer.</p>
+        <p class="pricing-footnote blur-reveal">
+          Need something custom? <a href="#contact">Message me</a> — I'll give you a straight answer.
+        </p>
       </div>
     </section>
 
     <!-- PROCESS SECTION -->
-    <section id="process" class="py-24 px-4 max-w-6xl mx-auto border-t border-darkBorder/60 relative z-10">
-      <div class="reveal mb-14">
-        <div class="flex items-center gap-2 font-mono text-xs text-mint uppercase tracking-widest mb-3">
-          <span class="w-6 h-px bg-mint"></span>
-          <span>Process</span>
-        </div>
-        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">How it works</h2>
-        <p class="text-sm text-mutedText mt-3 max-w-xl">No surprises. Here's exactly what happens from first message to launch.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
-        
-        <div class="reveal rounded-xl bg-darkCard border border-darkBorder p-6">
-          <div class="font-mono text-sm font-bold text-mint mb-4">01</div>
-          <h3 class="text-base font-bold text-white mb-2">Tell me about your business</h3>
-          <p class="text-xs text-mutedText leading-relaxed">What you do, who your customers are, and what you want the site to achieve.</p>
+    <section id="process" class="section">
+      <div class="container">
+        <div class="blur-reveal">
+          <div class="section-eyebrow mono">04 / Process</div>
+          <h2 class="section-title">How it works</h2>
+          <p class="section-desc">No surprises. Here's exactly what happens from first message to launch.</p>
         </div>
 
-        <div class="reveal rounded-xl bg-darkCard border border-darkBorder p-6">
-          <div class="font-mono text-sm font-bold text-mint mb-4">02</div>
-          <h3 class="text-base font-bold text-white mb-2">Get a clear quote</h3>
-          <p class="text-xs text-mutedText leading-relaxed">I'll reply within 24 hours with exactly what I'll build, when, and what it costs.</p>
-        </div>
+        <div class="process-grid blur-reveal">
+          <div class="process-step">
+            <div class="step-num mono">01</div>
+            <h3>Tell me about your business</h3>
+            <p>What you do, who your customers are, and what you want the site to achieve.</p>
+          </div>
 
-        <div class="reveal rounded-xl bg-darkCard border border-darkBorder p-6">
-          <div class="font-mono text-sm font-bold text-mint mb-4">03</div>
-          <h3 class="text-base font-bold text-white mb-2">Review and refine</h3>
-          <p class="text-xs text-mutedText leading-relaxed">You get a live preview link early to see progress and request changes.</p>
-        </div>
+          <div class="process-step">
+            <div class="step-num mono">02</div>
+            <h3>Get a clear quote</h3>
+            <p>I'll reply within 24 hours with exactly what I'll build, when, and what it costs.</p>
+          </div>
 
-        <div class="reveal rounded-xl bg-darkCard border border-darkBorder p-6">
-          <div class="font-mono text-sm font-bold text-mint mb-4">04</div>
-          <h3 class="text-base font-bold text-white mb-2">Launch with confidence</h3>
-          <p class="text-xs text-mutedText leading-relaxed">Site goes live, tested on all devices. Free fixes for two weeks after.</p>
-        </div>
+          <div class="process-step">
+            <div class="step-num mono">03</div>
+            <h3>Review and refine</h3>
+            <p>You get a live preview link early to see progress and request changes.</p>
+          </div>
 
+          <div class="process-step">
+            <div class="step-num mono">04</div>
+            <h3>Launch with confidence</h3>
+            <p>Site goes live, tested on all devices. Free fixes for two weeks after.</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ABOUT SECTION -->
-    <section id="about" class="py-24 px-4 max-w-6xl mx-auto border-t border-darkBorder/60 relative z-10">
-      <div class="reveal mb-14">
-        <div class="flex items-center gap-2 font-mono text-xs text-mint uppercase tracking-widest mb-3">
-          <span class="w-6 h-px bg-mint"></span>
-          <span>About</span>
-        </div>
-        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Why work with me</h2>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        
-        <div class="lg:col-span-7 space-y-5 text-sm text-mutedText leading-relaxed">
-          <p class="text-lg font-medium text-white">
-            I'm a developer who thinks like a business owner. I don't care about fancy tech — I care about whether your website brings you customers.
-          </p>
-          <p>
-            Big agencies charge thousands and take months. DIY builders look generic. I sit in the middle: custom-built sites that look professional, work perfectly on phones, and don't require a second mortgage.
-          </p>
-          <p>
-            Every site I build is fast, easy to update, and designed to make your business look established — even if you just opened last week.
-          </p>
+    <section id="about" class="section">
+      <div class="container">
+        <div class="blur-reveal">
+          <div class="section-eyebrow mono">05 / About</div>
+          <h2 class="section-title">Why work with me</h2>
         </div>
 
-        <div class="lg:col-span-5 rounded-2xl bg-darkCard border border-darkBorder p-6">
-          <h3 class="text-xs font-mono uppercase tracking-wider text-mintSoft font-semibold mb-5">What You Get</h3>
-          
-          <div class="space-y-4">
-            <div class="flex justify-between items-center py-2 border-b border-darkBorder/60 text-sm">
-              <span class="text-white">Custom Design</span>
-              <span class="text-mutedText text-xs">No templates</span>
+        <div class="about-grid">
+          <div class="about-copy blur-reveal">
+            <p class="lead">
+              I'm a developer who thinks like a business owner. I don't care about fancy tech — I care about whether your website brings you customers.
+            </p>
+            <p>
+              Big agencies charge thousands and take months. DIY builders look generic. I sit in the middle: custom-built sites that look professional, work perfectly on phones, and don't require a second mortgage.
+            </p>
+            <p>
+              Every site I build is fast, easy to update, and designed to make your business look established — even if you just opened last week.
+            </p>
+          </div>
+
+          <div class="specs-box blur-reveal">
+            <div class="specs-title mono">What You Get</div>
+            <div class="spec-row">
+              <span>Custom Design</span>
+              <span class="mono">No templates</span>
             </div>
-            <div class="flex justify-between items-center py-2 border-b border-darkBorder/60 text-sm">
-              <span class="text-white">Mobile-First</span>
-              <span class="text-mutedText text-xs">All devices</span>
+            <div class="spec-row">
+              <span>Mobile-First</span>
+              <span class="mono">All devices</span>
             </div>
-            <div class="flex justify-between items-center py-2 border-b border-darkBorder/60 text-sm">
-              <span class="text-white">Fast Loading</span>
-              <span class="text-mutedText text-xs">Optimized</span>
+            <div class="spec-row">
+              <span>Fast Loading</span>
+              <span class="mono">Optimized</span>
             </div>
-            <div class="flex justify-between items-center py-2 border-b border-darkBorder/60 text-sm">
-              <span class="text-white">SEO Basics</span>
-              <span class="text-mutedText text-xs">Google-ready</span>
+            <div class="spec-row">
+              <span>SEO Basics</span>
+              <span class="mono">Google-ready</span>
             </div>
-            <div class="flex justify-between items-center py-2 border-b border-darkBorder/60 text-sm">
-              <span class="text-white">Easy Updates</span>
-              <span class="text-mutedText text-xs">Simple</span>
+            <div class="spec-row">
+              <span>Easy Updates</span>
+              <span class="mono">Simple</span>
             </div>
-            <div class="flex justify-between items-center py-2 text-sm">
-              <span class="text-white">2-Week Support</span>
-              <span class="text-mutedText text-xs">Free fixes</span>
+            <div class="spec-row">
+              <span>2-Week Support</span>
+              <span class="mono">Free fixes</span>
             </div>
           </div>
         </div>
-
       </div>
     </section>
 
     <!-- CONTACT SECTION -->
-    <section id="contact" class="py-24 px-4 max-w-6xl mx-auto relative z-10">
-      <div class="reveal rounded-2xl bg-darkCard border border-darkBorder p-8 sm:p-12">
-        
-        <div class="max-w-2xl">
-          <div class="flex items-center gap-2 font-mono text-xs text-mint uppercase tracking-widest mb-3">
-            <span class="w-6 h-px bg-mint"></span>
-            <span>Contact</span>
-          </div>
-          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Ready to get started?</h2>
-          <p class="text-sm text-mutedText mt-4">
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="contact-card blur-reveal">
+          <div class="section-eyebrow mono">06 / Contact</div>
+          <h2 class="section-title">Ready to get started?</h2>
+          <p class="section-desc">
             Tell me about your business and what you need. I'll reply within 24 hours with a clear plan and honest price.
           </p>
-        </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10 pt-8 border-t border-darkBorder/60">
-          
-          <div class="space-y-4">
-            <a href="https://github.com/robotswr12ll-glitch" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-xl bg-darkBg border border-darkBorder hover:border-mint/30 transition-all group">
-              <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-white group-hover:text-mintSoft">
-                <i class="fa-brands fa-github text-lg"></i>
-              </div>
-              <div>
-                <strong class="text-sm text-white block">GitHub</strong>
-                <span class="text-xs text-mutedText">See my code</span>
-              </div>
-            </a>
-
-            <a href="https://www.instagram.com/john_will1am/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-xl bg-darkBg border border-darkBorder hover:border-mint/30 transition-all group">
-              <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-white group-hover:text-mintSoft">
-                <i class="fa-brands fa-instagram text-lg"></i>
-              </div>
-              <div>
-                <strong class="text-sm text-white block">Instagram</strong>
-                <span class="text-xs text-mutedText">@john_will1am</span>
-              </div>
-            </a>
-          </div>
-
-          <div class="space-y-4">
-            <div>
-              <p class="text-xs text-mutedText mb-3">Send an email directly:</p>
-              <a href="mailto:robotswr12ll@gmail.com?subject=Website%20Inquiry" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-mint text-darkBg font-semibold text-sm hover:bg-mintSoft hover:-translate-y-0.5 transition-all">
-                <i class="fa-solid fa-envelope"></i>
-                <span>Email Me</span>
+          <div class="contact-grid">
+            <div class="social-stack">
+              <a href="https://github.com/robotswr12ll-glitch" target="_blank" rel="noopener noreferrer" class="social-row">
+                <div class="social-left">
+                  <div class="social-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                  </div>
+                  <div>
+                    <span class="social-name">GitHub</span>
+                    <span class="social-handle">See my code</span>
+                  </div>
+                </div>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
               </a>
-              <p class="text-xs font-mono text-mutedText mt-3 select-all">
-                robotswr12ll@gmail.com
-              </p>
-              <p class="text-xs text-mutedText mt-3">
-                Include: what your business does, what you want the site to achieve, and any examples you like.
-              </p>
+
+              <a href="https://www.instagram.com/john_will1am/" target="_blank" rel="noopener noreferrer" class="social-row">
+                <div class="social-left">
+                  <div class="social-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  </div>
+                  <div>
+                    <span class="social-name">Instagram</span>
+                    <span class="social-handle">@john_will1am</span>
+                  </div>
+                </div>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
             </div>
 
-            <div class="pt-2">
-              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-mint/5 border border-mint/20 text-mintSoft text-xs font-medium">
-                <span class="w-1.5 h-1.5 rounded-full bg-mint"></span>
-                <span>Currently accepting projects</span>
+            <div class="email-panel">
+              <div>
+                <div style="font-size: 12px; color: var(--text-muted);">Send an email directly:</div>
+                <div class="email-actions">
+                  <a href="mailto:robotswr12ll@gmail.com?subject=Website%20Inquiry" class="btn-primary">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    <span>Email Me</span>
+                  </a>
+                  <button type="button" class="btn-secondary mono" id="copyEmailBtn">Copy Email</button>
+                </div>
+                <div class="email-raw mono">robotswr12ll@gmail.com</div>
+                <p class="email-note">
+                  Include: what your business does, what you want the site to achieve, and any examples you like.
+                </p>
+              </div>
+
+              <div>
+                <span class="emerald-pill">
+                  <span class="status-dot"></span>
+                  <span>Currently accepting projects</span>
+                </span>
               </div>
             </div>
           </div>
-
         </div>
-
       </div>
     </section>
 
   </main>
 
   <!-- FOOTER -->
-  <footer class="py-8 px-4 border-t border-darkBorder bg-darkBg relative z-10 text-xs text-mutedText">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+  <footer>
+    <div class="container footer-inner">
       <div>© <span id="year"></span> John — Websites for Small Businesses</div>
-
-      <div class="flex items-center space-x-6">
-        <a href="https://github.com/robotswr12ll-glitch" target="_blank" rel="noopener noreferrer" class="hover:text-mintSoft transition-colors flex items-center gap-1.5">
-          <i class="fa-brands fa-github text-sm"></i>
-          <span>GitHub</span>
-        </a>
-        <a href="#home" class="hover:text-mintSoft transition-colors">Back to top ↑</a>
+      <div class="footer-links">
+        <a href="https://github.com/robotswr12ll-glitch" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#home">Back to top ↑</a>
       </div>
     </div>
   </footer>
 
-  <!-- JAVASCRIPT -->
   <script>
-    // Set Current Year
+    // Current Year
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Scroll Reveal Observer
-    const revealItems = document.querySelectorAll('.reveal');
+    // 1. Word-by-Word Optical Blur Entrance on Hero Headline & Subcopy
+    function splitAndAnimateWords(element, baseDelay, stepDelay) {
+      if (!element) return;
+      const walk = (node, indexRef) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const parts = node.textContent.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+          parts.forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(part));
+            } else {
+              const span = document.createElement('span');
+              span.className = 'blur-word';
+              span.textContent = part;
+              span.style.transitionDelay = `${baseDelay + indexRef.count * stepDelay}s`;
+              indexRef.count++;
+              frag.appendChild(span);
+            }
+          });
+          node.parentNode.replaceChild(frag, node);
+        } else if (node.nodeType === Node.ELEMENT_NODE && node.tagName !== 'BR') {
+          Array.from(node.childNodes).forEach(child => walk(child, indexRef));
+        }
+      };
+
+      const counter = { count: 0 };
+      Array.from(element.childNodes).forEach(child => walk(child, counter));
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          element.querySelectorAll('.blur-word').forEach(w => w.classList.add('in'));
+        });
+      });
+    }
+
+    splitAndAnimateWords(document.getElementById('heroHeadline'), 0.06, 0.065);
+    splitAndAnimateWords(document.getElementById('heroSub'), 0.28, 0.018);
+
+    // 2. Scroll-Triggered Optical Blur Reveal
+    const revealItems = document.querySelectorAll('.blur-reveal');
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -618,12 +1822,130 @@
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.1 });
+      }, { threshold: 0.12 });
       revealItems.forEach(item => observer.observe(item));
     } else {
       revealItems.forEach(item => item.classList.add('in'));
     }
-  </script>
 
+    // 3. Scroll-Scrubbed Cinema Rack-Focus Effect
+    const focusLines = Array.from(document.querySelectorAll('#rackFocusLines .focus-line'));
+    function updateRackFocus() {
+      const viewportCenter = window.innerHeight * 0.5;
+      focusLines.forEach(line => {
+        const rect = line.getBoundingClientRect();
+        const lineCenter = rect.top + rect.height * 0.5;
+        const dist = Math.abs(viewportCenter - lineCenter);
+        const normalized = Math.min(dist / (window.innerHeight * 0.36), 1);
+        const blur = (normalized * 6.5).toFixed(2);
+        const opacity = (1 - normalized * 0.68).toFixed(2);
+        line.style.filter = `blur(${blur}px)`;
+        line.style.opacity = opacity;
+      });
+      requestAnimationFrame(updateRackFocus);
+    }
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && focusLines.length) {
+      requestAnimationFrame(updateRackFocus);
+    }
+
+    // 4. Interactive Hero Estimate Card (Matches User Pricing & Reference Card)
+    const tiers = {
+      landing: {
+        code: '#0141',
+        total: '$150',
+        lines: [
+          ['One-page responsive website', '$100'],
+          ['Contact form + basic SEO', '$50'],
+          ['3-day delivery', 'Included']
+        ]
+      },
+      business: {
+        code: '#0142',
+        total: '$400',
+        lines: [
+          ['Custom design (up to 5 pages)', '$250'],
+          ['Mobile + speed optimization', '$100'],
+          ['SEO, forms & 2-wk support', '$50']
+        ]
+      },
+      redesign: {
+        code: '#0143',
+        total: '$250',
+        lines: [
+          ['Modernize existing site', '$150'],
+          ['Mobile + speed overhaul', '$100'],
+          ['Quick turnaround', 'Included']
+        ]
+      }
+    };
+
+    const tierTabs = document.querySelectorAll('.tier-tab');
+    const estimateLines = document.getElementById('estimateLines');
+    const estimateTotal = document.getElementById('estimateTotal');
+    const estimateCode = document.getElementById('estimateCode');
+
+    tierTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const key = tab.dataset.tier;
+        const data = tiers[key];
+        if (!data) return;
+
+        tierTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        estimateLines.classList.add('swapping');
+        setTimeout(() => {
+          estimateCode.textContent = data.code;
+          estimateTotal.textContent = data.total;
+          estimateLines.innerHTML = data.lines
+            .map(([label, price]) => `<div class="estimate-row"><span>${label}</span><span>${price}</span></div>`)
+            .join('');
+          estimateLines.classList.remove('swapping');
+        }, 170);
+      });
+    });
+
+    // Cycle Business Type Pill on Left Dot-Matrix Card
+    const sampleClients = [
+      'Your business',
+      'Local Coffee Shop',
+      'Fitness Studio',
+      'Neighborhood Salon',
+      'Consulting Firm'
+    ];
+    let clientIndex = 0;
+    const cycleBtn = document.getElementById('cycleClientBtn');
+    const clientPillText = document.getElementById('clientPillText');
+    const estimateRecipient = document.getElementById('estimateRecipient');
+
+    if (cycleBtn) {
+      cycleBtn.addEventListener('click', () => {
+        clientIndex = (clientIndex + 1) % sampleClients.length;
+        const nextName = sampleClients[clientIndex];
+        estimateRecipient.classList.add('swapping');
+        setTimeout(() => {
+          clientPillText.textContent = nextName;
+          estimateRecipient.textContent = nextName;
+          estimateRecipient.classList.remove('swapping');
+        }, 150);
+      });
+    }
+
+    // Copy Email Helper
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    if (copyEmailBtn) {
+      copyEmailBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('robotswr12ll@gmail.com');
+          copyEmailBtn.textContent = 'Copied';
+          setTimeout(() => {
+            copyEmailBtn.textContent = 'Copy Email';
+          }, 1800);
+        } catch (err) {
+          copyEmailBtn.textContent = 'robotswr12ll@gmail.com';
+        }
+      });
+    }
+  </script>
 </body>
 </html>
