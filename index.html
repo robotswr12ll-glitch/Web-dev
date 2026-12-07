@@ -83,14 +83,12 @@
       padding: 0 24px;
     }
 
-    /* Dot-matrix surface texture matching reference card */
     .dot-matrix {
       background-color: #151615;
       background-image: radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1px);
       background-size: 14px 14px;
     }
 
-    /* Emerald pill badge matching reference */
     .emerald-pill {
       display: inline-flex;
       align-items: center;
@@ -115,7 +113,6 @@
       box-shadow: 0 0 8px var(--emerald);
     }
 
-    /* Navigation */
     header {
       position: sticky;
       top: 0;
@@ -211,7 +208,6 @@
       transform: translateY(-1px);
     }
 
-    /* Optical Word-by-Word Blur Reveal */
     .blur-word {
       display: inline-block;
       opacity: 0;
@@ -230,7 +226,6 @@
       transform: translateY(0);
     }
 
-    /* Scroll-triggered section blur reveal */
     .blur-reveal {
       opacity: 0;
       filter: blur(12px);
@@ -248,7 +243,6 @@
       transform: translateY(0);
     }
 
-    /* Hero Section */
     .hero {
       padding: 84px 0 92px;
       border-bottom: 1px solid var(--border);
@@ -324,7 +318,6 @@
       margin-top: 4px;
     }
 
-    /* Reference-inspired Estimate Stage */
     .stage-wrap {
       position: relative;
       display: flex;
@@ -333,7 +326,6 @@
       padding: 12px 0;
     }
 
-    /* Left floating dot-matrix card + overlapping emerald pill */
     .client-node {
       position: relative;
       z-index: 3;
@@ -374,7 +366,6 @@
       border-color: var(--emerald);
     }
 
-    /* Right Estimate Card */
     .estimate-card {
       width: 100%;
       max-width: 375px;
@@ -419,7 +410,6 @@
       transition: filter 0.3s ease, opacity 0.3s ease;
     }
 
-    /* Tier switcher tabs inside card */
     .tier-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -502,7 +492,6 @@
       color: var(--text-primary);
     }
 
-    /* Signature Gaussian-blurred footer note from reference image */
     .estimate-blur-note {
       margin-top: 22px;
       font-size: 14px;
@@ -522,7 +511,6 @@
       color: var(--emerald);
     }
 
-    /* Marquee Strip */
     .marquee-bar {
       border-bottom: 1px solid var(--border);
       background-color: #141514;
@@ -561,7 +549,6 @@
       opacity: 0.65;
     }
 
-    /* Scroll-Scrubbed Rack Focus Band */
     .focus-band {
       padding: 96px 0;
       border-bottom: 1px solid var(--border);
@@ -585,7 +572,6 @@
       transition: color 0.2s ease;
     }
 
-    /* Section Header Pattern */
     .section {
       padding: 96px 0;
       border-bottom: 1px solid var(--border);
@@ -624,7 +610,6 @@
       max-width: 540px;
     }
 
-    /* Services Hairline Grid */
     .services-grid {
       margin-top: 48px;
       display: grid;
@@ -685,7 +670,6 @@
       line-height: 1.65;
     }
 
-    /* Work Showcase Grid */
     .work-grid {
       margin-top: 48px;
       display: grid;
@@ -796,7 +780,6 @@
       color: var(--text-primary);
     }
 
-    /* Pricing Grid */
     .pricing-grid {
       margin-top: 48px;
       display: grid;
@@ -902,7 +885,6 @@
       text-underline-offset: 4px;
     }
 
-    /* Process Grid */
     .process-grid {
       margin-top: 48px;
       display: grid;
@@ -941,7 +923,6 @@
       line-height: 1.6;
     }
 
-    /* About Grid */
     .about-grid {
       margin-top: 44px;
       display: grid;
@@ -1004,7 +985,6 @@
       color: var(--text-muted);
     }
 
-    /* Contact Section */
     .contact-section {
       padding: 96px 0;
     }
@@ -1106,7 +1086,6 @@
       line-height: 1.6;
     }
 
-    /* Footer */
     footer {
       border-top: 1px solid var(--border);
       padding: 28px 0;
@@ -1132,7 +1111,6 @@
       color: var(--text-primary);
     }
 
-    /* Responsive */
     @media (max-width: 960px) {
       .hero-grid,
       .about-grid,
@@ -1186,15 +1164,555 @@
         transform: none !important;
         transition: none !important;
       }
+
       .marquee-track {
         animation: none;
+      }
+    }
+
+    /* ===== 3D GALLERY UPGRADE ===== */
+    :root {
+      --hero-rx: 0deg;
+      --hero-ry: 0deg;
+      --hero-x: 0px;
+      --hero-y: 0px;
+    }
+
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      perspective: 1400px;
+    }
+
+    main {
+      transform-style: preserve-3d;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--emerald);
+      outline-offset: 4px;
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      right: -120px;
+      top: 40px;
+      border: 1px solid rgba(82, 183, 154, 0.1);
+      border-radius: 50%;
+      transform: translateZ(-160px);
+      box-shadow: 0 0 0 80px rgba(82, 183, 154, 0.018), 0 0 0 160px rgba(82, 183, 154, 0.012);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .stage-wrap {
+      perspective: 1150px;
+      transform-style: preserve-3d;
+      padding: 34px 18px 44px 0;
+    }
+
+    .stage-wrap::after {
+      content: '';
+      position: absolute;
+      width: 70%;
+      height: 30px;
+      right: 4%;
+      bottom: 8px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.65);
+      filter: blur(18px);
+      transform: rotateX(78deg) translateZ(-60px);
+      pointer-events: none;
+    }
+
+    .estimate-card {
+      --card-lift: 26px;
+      transform: translate3d(var(--hero-x), var(--hero-y), var(--card-lift)) rotateX(var(--hero-rx)) rotateY(var(--hero-ry));
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 42px 90px rgba(0, 0, 0, 0.62), -18px 20px 55px rgba(82, 183, 154, 0.035);
+      will-change: transform;
+    }
+
+    .estimate-card::before {
+      content: '';
+      position: absolute;
+      inset: 8px -9px -9px 8px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #131413;
+      transform: translateZ(-18px);
+      z-index: -1;
+    }
+
+    .estimate-card:hover {
+      border-color: var(--pill-border);
+    }
+
+    .estimate-header,
+    .estimate-total {
+      transform: translateZ(24px);
+    }
+
+    .tier-tabs,
+    .estimate-lines {
+      transform: translateZ(14px);
+    }
+
+    .client-node {
+      transform: translate3d(calc(var(--hero-x) * -0.65), calc(var(--hero-y) * -0.65), 74px);
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out;
+    }
+
+    .client-box {
+      transform: rotateY(8deg) rotateX(-3deg);
+    }
+
+    .client-pill-btn {
+      transform: translateZ(28px);
+      border: 0;
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+    }
+
+    .estimate-blur-note:focus {
+      filter: blur(0);
+      opacity: 1;
+      color: var(--emerald);
+    }
+
+    .section .blur-reveal,
+    .contact-section .blur-reveal {
+      transform-origin: 50% 0;
+      transform: perspective(1000px) translate3d(0, 34px, -90px) rotateX(7deg);
+    }
+
+    .section .blur-reveal.in,
+    .contact-section .blur-reveal.in {
+      transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0);
+    }
+
+    .focus-band {
+      position: relative;
+      perspective: 850px;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .focus-band::before {
+      content: '';
+      position: absolute;
+      inset: 12% 0;
+      background-image: linear-gradient(rgba(82, 183, 154, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(82, 183, 154, 0.035) 1px, transparent 1px);
+      background-size: 72px 72px;
+      transform: rotateX(64deg) translateZ(-240px) scale(1.35);
+      filter: blur(3px);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .focus-lines {
+      transform-style: preserve-3d;
+    }
+
+    .focus-line {
+      transform-style: preserve-3d;
+      will-change: filter, opacity, transform;
+    }
+
+    #services {
+      perspective: 1300px;
+    }
+
+    .services-grid {
+      --unfold: 0;
+      transform-style: preserve-3d;
+      transform: rotateX(calc((1 - var(--unfold)) * 13deg)) translateZ(calc((1 - var(--unfold)) * -85px));
+      transition: transform 0.08s linear;
+      overflow: visible;
+    }
+
+    .service-cell {
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+      will-change: transform;
+    }
+
+    .service-cell:hover {
+      border-color: var(--pill-border);
+    }
+
+    #work {
+      overflow: hidden;
+    }
+
+    .carousel-shell {
+      position: relative;
+      margin-top: 34px;
+      isolation: isolate;
+    }
+
+    .carousel-viewport {
+      position: relative;
+      height: 590px;
+      perspective: 1350px;
+      transform-style: preserve-3d;
+      cursor: grab;
+      touch-action: pan-y;
+      outline: none;
+    }
+
+    .carousel-viewport:active {
+      cursor: grabbing;
+    }
+
+    .carousel-viewport:focus-visible {
+      outline: 1px solid var(--pill-border);
+      outline-offset: 6px;
+      border-radius: 16px;
+    }
+
+    #workGrid.work-grid {
+      position: absolute;
+      inset: 0;
+      display: block;
+      margin: 0;
+      transform-style: preserve-3d;
+      transform: translateZ(0);
+    }
+
+    #workGrid .project-card {
+      --card-opacity: 1;
+      --card-blur: 0px;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 360px;
+      height: 478px;
+      margin: -239px 0 0 -180px;
+      opacity: var(--card-opacity);
+      filter: blur(var(--card-blur));
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      transition: transform 0.48s var(--ease-optical), opacity 0.3s ease, filter 0.3s ease, border-color 0.25s ease;
+      will-change: transform;
+      user-select: none;
+    }
+
+    #workGrid .project-card.is-active {
+      border-color: var(--pill-border);
+      box-shadow: 0 36px 80px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(82, 183, 154, 0.06);
+    }
+
+    #workGrid .project-card:hover {
+      transform: var(--card-transform);
+    }
+
+    #workGrid .project-media {
+      height: 190px;
+      pointer-events: none;
+    }
+
+    #workGrid .project-body {
+      padding: 24px 26px;
+    }
+
+    #workGrid .project-link {
+      user-select: text;
+    }
+
+    .project-fallback {
+      background: radial-gradient(circle at 50% 35%, rgba(82, 183, 154, 0.09), transparent 55%);
+    }
+
+    .project-fallback span {
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+    }
+
+    .carousel-controls {
+      position: relative;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-top: -6px;
+      padding: 8px 0;
+      background: var(--bg);
+      transform: translateZ(0);
+    }
+
+    .carousel-arrow {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .carousel-arrow:hover {
+      color: var(--emerald);
+      border-color: var(--pill-border);
+      transform: translateY(-2px);
+    }
+
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .carousel-dot {
+      width: 44px;
+      height: 44px;
+      position: relative;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .carousel-dot::after {
+      content: '';
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      left: 19px;
+      top: 19px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .carousel-dot.active::after {
+      background: var(--emerald);
+      transform: scale(1.65);
+    }
+
+    .pricing-grid,
+    .process-grid,
+    .about-grid,
+    .contact-card {
+      transform-style: preserve-3d;
+    }
+
+    .price-card,
+    .process-step,
+    .specs-box {
+      transition: transform 0.25s var(--ease-optical), border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .price-card:hover {
+      transform: translate3d(0, -5px, 20px);
+      border-color: var(--pill-border);
+    }
+
+    .process-step:hover {
+      background: var(--surface-hover);
+      transform: translateZ(12px);
+    }
+
+    @media (max-width: 960px) {
+      .stage-wrap {
+        max-width: 620px;
+      }
+
+      .carousel-viewport {
+        height: 570px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        overflow: visible;
+      }
+
+      .hero::before {
+        width: 320px;
+        height: 320px;
+        right: -180px;
+      }
+
+      .stage-wrap {
+        perspective: none;
+        padding: 16px 0 24px;
+      }
+
+      .estimate-card,
+      .client-node {
+        transform: none;
+      }
+
+      .estimate-card::before,
+      .stage-wrap::after {
+        display: none;
+      }
+
+      .section .blur-reveal,
+      .contact-section .blur-reveal {
+        transform: translateY(14px);
+      }
+
+      .section .blur-reveal.in,
+      .contact-section .blur-reveal.in {
+        transform: translateY(0);
+      }
+
+      .services-grid,
+      .service-cell {
+        transform: none !important;
+      }
+
+      .carousel-shell {
+        margin-top: 32px;
+      }
+
+      .carousel-viewport {
+        height: auto;
+        perspective: none;
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        padding: 4px 0 20px;
+        cursor: auto;
+      }
+
+      .carousel-viewport::-webkit-scrollbar {
+        display: none;
+      }
+
+      #workGrid.work-grid {
+        position: relative;
+        inset: auto;
+        display: flex;
+        gap: 16px;
+        height: auto;
+        transform: none;
+      }
+
+      #workGrid .project-card {
+        position: relative;
+        left: auto;
+        top: auto;
+        flex: 0 0 min(84vw, 330px);
+        width: auto;
+        height: auto;
+        min-height: 478px;
+        margin: 0;
+        opacity: 1;
+        filter: none;
+        transform: none !important;
+        scroll-snap-align: center;
+      }
+
+      #workGrid .project-card:first-child {
+        margin-left: 2px;
+      }
+
+      #workGrid .project-card:last-child {
+        margin-right: 2px;
+      }
+
+      #workGrid .project-media {
+        height: 180px;
+      }
+
+      .carousel-controls {
+        margin-top: 4px;
+      }
+
+      .focus-line {
+        transform: none !important;
+      }
+
+      .price-card:hover,
+      .process-step:hover {
+        transform: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .carousel-viewport {
+        height: auto;
+        perspective: none;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 4px 0 20px;
+      }
+
+      #workGrid.work-grid {
+        position: relative;
+        inset: auto;
+        display: flex;
+        gap: 16px;
+        height: auto;
+        transform: none;
+      }
+
+      #workGrid .project-card {
+        position: relative;
+        left: auto;
+        top: auto;
+        flex: 0 0 min(360px, 84vw);
+        width: auto;
+        height: auto;
+        min-height: 478px;
+        margin: 0;
+        opacity: 1;
+        filter: none;
+        transform: none !important;
+        scroll-snap-align: center;
+      }
+
+      .estimate-card,
+      .client-node,
+      .services-grid,
+      .service-cell,
+      .focus-line,
+      #workGrid .project-card {
+        transition: none !important;
+      }
+
+      .estimate-card,
+      .client-node,
+      .services-grid,
+      .service-cell,
+      .focus-line {
+        transform: none !important;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
   <header>
     <div class="container nav-inner">
       <a href="#home" class="brand">
@@ -1217,12 +1735,8 @@
   </header>
 
   <main>
-
-    <!-- HERO SECTION -->
     <section id="home" class="hero">
       <div class="container hero-grid">
-
-        <!-- Left Column: Copy -->
         <div>
           <div class="emerald-pill blur-reveal">
             <span class="status-dot"></span>
@@ -1264,21 +1778,18 @@
           </div>
         </div>
 
-        <!-- Right Column: Reference-Style Interactive Scope Card -->
         <div class="stage-wrap blur-reveal" style="transition-delay: 0.3s;">
-          <!-- Left floating dot-matrix card + emerald pill -->
           <div class="client-node">
             <div class="client-box dot-matrix" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="currentColor">
                 <path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16h-6v-4a2 2 0 0 0-4 0v4H4zm4-13v2h2V8H8zm6 0v2h2V8h-2zM8 12v2h2v-2H8zm6 0v2h2v-2h-2z"/>
               </svg>
             </div>
-            <div class="client-pill-btn" id="cycleClientBtn" title="Click to preview business types">
+            <button type="button" class="client-pill-btn" id="cycleClientBtn" title="Click to preview business types">
               <span class="emerald-pill" id="clientPillText">Your business</span>
-            </div>
+            </button>
           </div>
 
-          <!-- Right Estimate Card -->
           <div class="estimate-card">
             <div class="estimate-header">
               <span class="estimate-title">ESTIMATE</span>
@@ -1288,7 +1799,6 @@
             <div class="estimate-bill-label">Prepared for</div>
             <div class="estimate-bill-to" id="estimateRecipient">Your business</div>
 
-            <!-- Interactive Tier Selector -->
             <div class="tier-tabs" role="tablist" aria-label="Preview pricing package">
               <button type="button" class="tier-tab" data-tier="landing">Landing</button>
               <button type="button" class="tier-tab active" data-tier="business">Business</button>
@@ -1317,17 +1827,14 @@
               <span class="estimate-total-val mono" id="estimateTotal">$400</span>
             </div>
 
-            <!-- Gaussian-blurred footer note (sharpens on hover) -->
-            <div class="estimate-blur-note" title="Hover to sharpen">
+            <div class="estimate-blur-note" title="Hover to sharpen" tabindex="0">
               Built by John · 5–7 day delivery
             </div>
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- CLIENT TYPE MARQUEE -->
     <div class="marquee-bar" aria-hidden="true">
       <div class="marquee-track mono">
         <div class="marquee-item">
@@ -1351,7 +1858,6 @@
       </div>
     </div>
 
-    <!-- SCROLL-SCRUBBED RACK-FOCUS MANIFESTO -->
     <section class="focus-band" aria-label="Philosophy">
       <div class="container">
         <div class="section-eyebrow mono">Philosophy</div>
@@ -1365,7 +1871,6 @@
       </div>
     </section>
 
-    <!-- SERVICES SECTION -->
     <section id="services" class="section">
       <div class="container">
         <div class="blur-reveal">
@@ -1422,7 +1927,6 @@
       </div>
     </section>
 
-    <!-- WORK / SHOWCASE SECTION -->
     <section id="work" class="section">
       <div class="container">
         <div class="blur-reveal">
@@ -1431,111 +1935,120 @@
           <p class="section-desc">Real projects, live on the web.</p>
         </div>
 
-        <div class="work-grid" id="workGrid">
+        <div class="carousel-shell">
+          <div class="carousel-viewport" id="workCarousel" tabindex="0" role="region" aria-label="Recent work carousel. Drag, scroll, or use arrow keys to rotate.">
+            <div class="work-grid" id="workGrid">
 
-          <!-- Project 1 (photo1.png) -->
-          <article class="project-card blur-reveal">
-            <div class="project-media dot-matrix">
-              <img src="photo1.png" alt="Epiphany Crash preview" onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\'project-fallback mono\'><span>photo1.png</span></div>';" />
-            </div>
-            <div class="project-body">
-              <div class="project-head">
-                <h3>Epiphany Crash</h3>
-                <span class="project-tag mono">Web App</span>
-              </div>
-              <p class="project-desc">
-                Interactive assessment platform with user accounts and admin dashboard for viewing customer responses.
-              </p>
-              <a href="https://robotswr12ll-glitch.github.io/Epiphany-Crash/" target="_blank" rel="noreferrer" class="project-link">
-                <span>View Live Site</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
-              </a>
-            </div>
-          </article>
+              <article class="project-card blur-reveal">
+                <div class="project-media dot-matrix">
+                  <img src="photo1.png" alt="Epiphany Crash preview" onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\'project-fallback mono\'><span>photo1.png</span></div>';" />
+                </div>
+                <div class="project-body">
+                  <div class="project-head">
+                    <h3>Epiphany Crash</h3>
+                    <span class="project-tag mono">Web App</span>
+                  </div>
+                  <p class="project-desc">
+                    Interactive assessment platform with user accounts and admin dashboard for viewing customer responses.
+                  </p>
+                  <a href="https://robotswr12ll-glitch.github.io/Epiphany-Crash/" target="_blank" rel="noreferrer" class="project-link">
+                    <span>View Live Site</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                  </a>
+                </div>
+              </article>
 
-          <!-- Project 2 (photo2.png) -->
-          <article class="project-card blur-reveal">
-            <div class="project-media dot-matrix">
-              <img src="photo2.png" alt="Kurasu Kyoto preview" onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\'project-fallback mono\'><span>photo2.png</span></div>';" />
-            </div>
-            <div class="project-body">
-              <div class="project-head">
-                <h3>Kurasu Kyoto</h3>
-                <span class="project-tag mono">Business Site</span>
-              </div>
-              <p class="project-desc">
-                Minimalist storefront for a retail brand. Optimized for mobile shoppers with fast loading times.
-              </p>
-              <a href="https://kurasu-kyot0-template.vercel.app/" target="_blank" rel="noreferrer" class="project-link">
-                <span>View Live Site</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
-              </a>
-            </div>
-          </article>
+              <article class="project-card blur-reveal">
+                <div class="project-media dot-matrix">
+                  <img src="photo2.png" alt="Kurasu Kyoto preview" onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\'project-fallback mono\'><span>photo2.png</span></div>';" />
+                </div>
+                <div class="project-body">
+                  <div class="project-head">
+                    <h3>Kurasu Kyoto</h3>
+                    <span class="project-tag mono">Business Site</span>
+                  </div>
+                  <p class="project-desc">
+                    Minimalist storefront for a retail brand. Optimized for mobile shoppers with fast loading times.
+                  </p>
+                  <a href="https://kurasu-kyot0-template.vercel.app/" target="_blank" rel="noreferrer" class="project-link">
+                    <span>View Live Site</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                  </a>
+                </div>
+              </article>
 
-          <!-- Project 3 (photo4.png) -->
-          <article class="project-card blur-reveal">
-            <div class="project-media dot-matrix">
-              <img src="photo3.png" alt="Team Agenda preview" onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\'project-fallback mono\'><span>photo4.png</span></div>';" />
-            </div>
-            <div class="project-body">
-              <div class="project-head">
-                <h3>Team Agenda</h3>
-                <span class="project-tag mono">Business Tool</span>
-              </div>
-              <p class="project-desc">
-                Booking and scheduling system with role-based access for managers and staff. Real-time notifications.
-              </p>
-              <a href="https://agenda-app-production-dae2.up.railway.app/" target="_blank" rel="noreferrer" class="project-link">
-                <span>View Live Site</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
-              </a>
-            </div>
-          </article>
+              <article class="project-card blur-reveal">
+                <div class="project-media dot-matrix">
+                  <img src="photo3.png" alt="Team Agenda preview" onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\'project-fallback mono\'><span>photo4.png</span></div>';" />
+                </div>
+                <div class="project-body">
+                  <div class="project-head">
+                    <h3>Team Agenda</h3>
+                    <span class="project-tag mono">Business Tool</span>
+                  </div>
+                  <p class="project-desc">
+                    Booking and scheduling system with role-based access for managers and staff. Real-time notifications.
+                  </p>
+                  <a href="https://agenda-app-production-dae2.up.railway.app/" target="_blank" rel="noreferrer" class="project-link">
+                    <span>View Live Site</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                  </a>
+                </div>
+              </article>
 
-          <!-- Project 4 (photo4.png) -->
-          <article class="project-card blur-reveal">
-            <div class="project-media dot-matrix">
-              <img src="photo4.png" alt="CourtSide preview" onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\'project-fallback mono\'><span>photo4.png</span></div>';" />
+              <article class="project-card blur-reveal">
+                <div class="project-media dot-matrix">
+                  <img src="photo4.png" alt="CourtSide preview" onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\'project-fallback mono\'><span>photo4.png</span></div>';" />
+                </div>
+                <div class="project-body">
+                  <div class="project-head">
+                    <h3>CourtSide</h3>
+                    <span class="project-tag mono">Booking System</span>
+                  </div>
+                  <p class="project-desc">
+                    Sports facility booking platform with automatic facility assignment, real-time availability, and admin dashboard for managing reservations.
+                  </p>
+                  <a href="https://YOUR-COURTSIDE-URL.railway.app/" target="_blank" rel="noreferrer" class="project-link">
+                    <span>View Live Site</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                  </a>
+                </div>
+              </article>
+
+              <article class="project-card blur-reveal">
+                <div class="project-media dot-matrix">
+                  <img src="photo5.png" alt="Stock & Co preview" onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\'project-fallback mono\'><span>photo5.png</span></div>';" />
+                </div>
+                <div class="project-body">
+                  <div class="project-head">
+                    <h3>Stock & Co</h3>
+                    <span class="project-tag mono">Inventory System</span>
+                  </div>
+                  <p class="project-desc">
+                    Full inventory management system for a grocery store — customer-facing shop with cart and checkout, plus a hidden admin panel for tracking stock levels, restocking, and managing the product catalog in real time.
+                  </p>
+                  <a href="https://stock-and-co.vercel.app/" target="_blank" rel="noreferrer" class="project-link">
+                    <span>View Live Site</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                  </a>
+                </div>
+              </article>
             </div>
-            <div class="project-body">
-              <div class="project-head">
-                <h3>CourtSide</h3>
-                <span class="project-tag mono">Booking System</span>
-              </div>
-              <p class="project-desc">
-                Sports facility booking platform with automatic facility assignment, real-time availability, and admin dashboard for managing reservations.
-              </p>
-              <a href="https://YOUR-COURTSIDE-URL.railway.app/" target="_blank" rel="noreferrer" class="project-link">
-                <span>View Live Site</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
-              </a>
-            </div>
-          </article>
-          <!-- Project 5 (photo5.png) -->
-          <article class="project-card blur-reveal">
-            <div class="project-media dot-matrix">
-              <img src="photo5.png" alt="Stock & Co preview" onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\'project-fallback mono\'><span>photo5.png</span></div>';" />
-            </div>
-            <div class="project-body">
-              <div class="project-head">
-                <h3>Stock & Co</h3>
-                <span class="project-tag mono">Inventory System</span>
-              </div>
-              <p class="project-desc">
-                Full inventory management system for a grocery store — customer-facing shop with cart and checkout, plus a hidden admin panel for tracking stock levels, restocking, and managing the product catalog in real time.
-              </p>
-              <a href="https://stock-and-co.vercel.app/" target="_blank" rel="noreferrer" class="project-link">
-                <span>View Live Site</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
-              </a>
-            </div>
-          </article>
+          </div>
+
+          <div class="carousel-controls">
+            <button type="button" class="carousel-arrow" id="workPrev" aria-label="Previous project">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <div class="carousel-dots" id="workDots" aria-label="Choose project"></div>
+            <button type="button" class="carousel-arrow" id="workNext" aria-label="Next project">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- PRICING SECTION -->
     <section id="pricing" class="section">
       <div class="container">
         <div class="blur-reveal">
@@ -1545,8 +2058,6 @@
         </div>
 
         <div class="pricing-grid">
-
-          <!-- Landing Page -->
           <div class="price-card blur-reveal">
             <div class="price-name">Landing Page</div>
             <div class="price-amount mono">$150 <span>one-time</span></div>
@@ -1560,7 +2071,6 @@
             <a href="#contact" class="btn-secondary">Get Started</a>
           </div>
 
-          <!-- Business Website (Featured) -->
           <div class="price-card featured blur-reveal">
             <div class="popular-pill mono">POPULAR</div>
             <div class="price-name">Business Website</div>
@@ -1578,7 +2088,6 @@
             <a href="#contact" class="btn-primary">Get Started</a>
           </div>
 
-          <!-- Redesign or Fix -->
           <div class="price-card blur-reveal">
             <div class="price-name">Redesign or Fix</div>
             <div class="price-amount mono">$250 <span>starting</span></div>
@@ -1591,7 +2100,6 @@
             </ul>
             <a href="#contact" class="btn-secondary">Get a Quote</a>
           </div>
-
         </div>
 
         <p class="pricing-footnote blur-reveal">
@@ -1600,7 +2108,6 @@
       </div>
     </section>
 
-    <!-- PROCESS SECTION -->
     <section id="process" class="section">
       <div class="container">
         <div class="blur-reveal">
@@ -1637,7 +2144,6 @@
       </div>
     </section>
 
-    <!-- ABOUT SECTION -->
     <section id="about" class="section">
       <div class="container">
         <div class="blur-reveal">
@@ -1689,7 +2195,6 @@
       </div>
     </section>
 
-    <!-- CONTACT SECTION -->
     <section id="contact" class="contact-section">
       <div class="container">
         <div class="contact-card blur-reveal">
@@ -1755,10 +2260,8 @@
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- FOOTER -->
   <footer>
     <div class="container footer-inner">
       <div>© <span id="year"></span> John — Websites for Small Businesses</div>
@@ -1770,18 +2273,19 @@
   </footer>
 
   <script>
-    // Current Year
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // 1. Word-by-Word Optical Blur Entrance on Hero Headline & Subcopy
     function splitAndAnimateWords(element, baseDelay, stepDelay) {
       if (!element) return;
+
       const walk = (node, indexRef) => {
         if (node.nodeType === Node.TEXT_NODE) {
           const parts = node.textContent.split(/(\s+)/);
           const frag = document.createDocumentFragment();
+
           parts.forEach(part => {
             if (!part) return;
+
             if (/^\s+$/.test(part)) {
               frag.appendChild(document.createTextNode(part));
             } else {
@@ -1793,6 +2297,7 @@
               frag.appendChild(span);
             }
           });
+
           node.parentNode.replaceChild(frag, node);
         } else if (node.nodeType === Node.ELEMENT_NODE && node.tagName !== 'BR') {
           Array.from(node.childNodes).forEach(child => walk(child, indexRef));
@@ -1804,7 +2309,7 @@
 
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          element.querySelectorAll('.blur-word').forEach(w => w.classList.add('in'));
+          element.querySelectorAll('.blur-word').forEach(word => word.classList.add('in'));
         });
       });
     }
@@ -1812,10 +2317,10 @@
     splitAndAnimateWords(document.getElementById('heroHeadline'), 0.06, 0.065);
     splitAndAnimateWords(document.getElementById('heroSub'), 0.28, 0.018);
 
-    // 2. Scroll-Triggered Optical Blur Reveal
     const revealItems = document.querySelectorAll('.blur-reveal');
+
     if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
+      const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add('in');
@@ -1823,32 +2328,38 @@
           }
         });
       }, { threshold: 0.12 });
+
       revealItems.forEach(item => observer.observe(item));
     } else {
       revealItems.forEach(item => item.classList.add('in'));
     }
 
-    // 3. Scroll-Scrubbed Cinema Rack-Focus Effect
     const focusLines = Array.from(document.querySelectorAll('#rackFocusLines .focus-line'));
+
     function updateRackFocus() {
       const viewportCenter = window.innerHeight * 0.5;
+
       focusLines.forEach(line => {
-        const rect = line.getBoundingClientRect();
-        const lineCenter = rect.top + rect.height * 0.5;
+        const parentRect = line.parentElement.getBoundingClientRect();
+        const lineCenter = parentRect.top + line.offsetTop + line.offsetHeight * 0.5;
         const dist = Math.abs(viewportCenter - lineCenter);
         const normalized = Math.min(dist / (window.innerHeight * 0.36), 1);
         const blur = (normalized * 6.5).toFixed(2);
         const opacity = (1 - normalized * 0.68).toFixed(2);
+        const depth = (36 - normalized * 150).toFixed(1);
+
         line.style.filter = `blur(${blur}px)`;
         line.style.opacity = opacity;
+        line.style.transform = `translate3d(0, 0, ${depth}px)`;
       });
+
       requestAnimationFrame(updateRackFocus);
     }
+
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && focusLines.length) {
       requestAnimationFrame(updateRackFocus);
     }
 
-    // 4. Interactive Hero Estimate Card (Matches User Pricing & Reference Card)
     const tiers = {
       landing: {
         code: '#0141',
@@ -1888,24 +2399,25 @@
       tab.addEventListener('click', () => {
         const key = tab.dataset.tier;
         const data = tiers[key];
+
         if (!data) return;
 
-        tierTabs.forEach(t => t.classList.remove('active'));
+        tierTabs.forEach(item => item.classList.remove('active'));
         tab.classList.add('active');
-
         estimateLines.classList.add('swapping');
+
         setTimeout(() => {
           estimateCode.textContent = data.code;
           estimateTotal.textContent = data.total;
           estimateLines.innerHTML = data.lines
             .map(([label, price]) => `<div class="estimate-row"><span>${label}</span><span>${price}</span></div>`)
             .join('');
+
           estimateLines.classList.remove('swapping');
         }, 170);
       });
     });
 
-    // Cycle Business Type Pill on Left Dot-Matrix Card
     const sampleClients = [
       'Your business',
       'Local Coffee Shop',
@@ -1913,7 +2425,9 @@
       'Neighborhood Salon',
       'Consulting Firm'
     ];
+
     let clientIndex = 0;
+
     const cycleBtn = document.getElementById('cycleClientBtn');
     const clientPillText = document.getElementById('clientPillText');
     const estimateRecipient = document.getElementById('estimateRecipient');
@@ -1922,7 +2436,9 @@
       cycleBtn.addEventListener('click', () => {
         clientIndex = (clientIndex + 1) % sampleClients.length;
         const nextName = sampleClients[clientIndex];
+
         estimateRecipient.classList.add('swapping');
+
         setTimeout(() => {
           clientPillText.textContent = nextName;
           estimateRecipient.textContent = nextName;
@@ -1931,13 +2447,14 @@
       });
     }
 
-    // Copy Email Helper
     const copyEmailBtn = document.getElementById('copyEmailBtn');
+
     if (copyEmailBtn) {
       copyEmailBtn.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText('robotswr12ll@gmail.com');
           copyEmailBtn.textContent = 'Copied';
+
           setTimeout(() => {
             copyEmailBtn.textContent = 'Copy Email';
           }, 1800);
@@ -1946,6 +2463,349 @@
         }
       });
     }
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mobileLayout = window.matchMedia('(max-width: 720px)');
+    const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+
+    const hero = document.getElementById('home');
+    const estimateStage = document.querySelector('.stage-wrap');
+
+    let heroTargetX = 0;
+    let heroTargetY = 0;
+    let heroCurrentX = 0;
+    let heroCurrentY = 0;
+    let heroInteracting = false;
+
+    if (hero && estimateStage && !reduceMotion.matches) {
+      estimateStage.addEventListener('pointerenter', () => {
+        heroInteracting = true;
+      });
+
+      estimateStage.addEventListener('pointerleave', () => {
+        heroInteracting = false;
+      });
+
+      hero.addEventListener('pointermove', event => {
+        if (event.pointerType === 'touch' || mobileLayout.matches) return;
+
+        const rect = estimateStage.getBoundingClientRect();
+
+        heroTargetX = clamp((event.clientX - rect.left) / rect.width - 0.5, -0.8, 0.8);
+        heroTargetY = clamp((event.clientY - rect.top) / rect.height - 0.5, -0.8, 0.8);
+      });
+
+      hero.addEventListener('pointerleave', () => {
+        heroTargetX = 0;
+        heroTargetY = 0;
+      });
+
+      const renderHeroDepth = () => {
+        if (!mobileLayout.matches) {
+          const heroRect = hero.getBoundingClientRect();
+
+          if (heroRect.bottom > 0 && heroRect.top < window.innerHeight) {
+            heroCurrentX += (heroTargetX - heroCurrentX) * 0.075;
+            heroCurrentY += (heroTargetY - heroCurrentY) * 0.075;
+
+            const idle = heroInteracting ? 0 : 0;
+
+            estimateStage.style.setProperty('--hero-ry', `${heroCurrentX * 13 + idle * 1.25}deg`);
+            estimateStage.style.setProperty('--hero-rx', `${heroCurrentY * -10 + idle * 0.65}deg`);
+            estimateStage.style.setProperty('--hero-x', `${heroCurrentX * 9}px`);
+            estimateStage.style.setProperty('--hero-y', `${heroCurrentY * 7 + idle * 3}px`);
+          }
+        } else {
+          estimateStage.style.removeProperty('--hero-ry');
+          estimateStage.style.removeProperty('--hero-rx');
+          estimateStage.style.removeProperty('--hero-x');
+          estimateStage.style.removeProperty('--hero-y');
+        }
+
+        requestAnimationFrame(renderHeroDepth);
+      };
+
+      requestAnimationFrame(renderHeroDepth);
+    }
+
+    const servicesSection = document.getElementById('services');
+    const servicesGrid = document.querySelector('.services-grid');
+    const serviceCells = Array.from(document.querySelectorAll('.service-cell'));
+
+    let unfoldTicking = false;
+
+    function updateServiceUnfold() {
+      unfoldTicking = false;
+
+      if (!servicesSection || !servicesGrid || mobileLayout.matches || reduceMotion.matches) {
+        serviceCells.forEach(cell => cell.style.removeProperty('transform'));
+        return;
+      }
+
+      const rect = servicesSection.getBoundingClientRect();
+      const progress = clamp((window.innerHeight * 0.94 - rect.top) / (window.innerHeight * 0.72), 0, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const fold = 1 - eased;
+
+      servicesGrid.style.setProperty('--unfold', eased.toFixed(3));
+
+      const transforms = [
+        `rotateX(${fold * 62}deg) translateZ(${-fold * 90}px)`,
+        `rotateY(${-fold * 62}deg) translateZ(${-fold * 90}px)`,
+        `rotateY(${fold * 62}deg) translateZ(${-fold * 90}px)`,
+        `rotateX(${-fold * 62}deg) translateZ(${-fold * 90}px)`
+      ];
+
+      serviceCells.forEach((cell, index) => {
+        cell.style.transformOrigin = index % 2 ? 'left center' : 'right center';
+        cell.style.transform = transforms[index];
+      });
+    }
+
+    function requestUnfold() {
+      if (!unfoldTicking) {
+        unfoldTicking = true;
+        requestAnimationFrame(updateServiceUnfold);
+      }
+    }
+
+    window.addEventListener('scroll', requestUnfold, { passive: true });
+    window.addEventListener('resize', requestUnfold);
+    updateServiceUnfold();
+
+    const workCarousel = document.getElementById('workCarousel');
+    const projectCards = Array.from(document.querySelectorAll('#workGrid .project-card'));
+    const workPrev = document.getElementById('workPrev');
+    const workNext = document.getElementById('workNext');
+    const workDots = document.getElementById('workDots');
+
+    const projectStep = 360 / projectCards.length;
+
+    let activeProject = 0;
+    let ringRotation = 0;
+    let dragStartX = 0;
+    let dragStartRotation = 0;
+    let dragging = false;
+    let dragged = false;
+    let wheelSnapTimer;
+    let mobileScrollTimer;
+
+    const projectDots = projectCards.map((card, index) => {
+      const dot = document.createElement('button');
+
+      dot.type = 'button';
+      dot.className = 'carousel-dot';
+      dot.setAttribute('aria-label', `Show ${card.querySelector('h3').textContent}`);
+      dot.addEventListener('click', () => moveToProject(index));
+
+      workDots.appendChild(dot);
+      return dot;
+    });
+
+    const wrapProject = index => (index + projectCards.length) % projectCards.length;
+
+    function updateProjectUI() {
+      projectCards.forEach((card, index) => {
+        const active = index === activeProject;
+
+        card.classList.toggle('is-active', active);
+
+        card.querySelectorAll('a').forEach(link => {
+          link.tabIndex = mobileLayout.matches || active ? 0 : -1;
+        });
+      });
+
+      projectDots.forEach((dot, index) => {
+        const active = index === activeProject;
+
+        dot.classList.toggle('active', active);
+        dot.setAttribute('aria-current', active ? 'true' : 'false');
+      });
+    }
+
+    function renderProjectRing() {
+      if (mobileLayout.matches || reduceMotion.matches) {
+        projectCards.forEach(card => {
+          card.style.removeProperty('transform');
+          card.style.removeProperty('--card-transform');
+          card.style.removeProperty('--card-opacity');
+          card.style.removeProperty('--card-blur');
+        });
+
+        updateProjectUI();
+        return;
+      }
+
+      const spacing = clamp(workCarousel.clientWidth * 0.31, 280, 350);
+
+      projectCards.forEach((card, index) => {
+        let position = index + ringRotation / projectStep;
+
+        position = ((position + projectCards.length / 2) % projectCards.length + projectCards.length) % projectCards.length - projectCards.length / 2;
+
+        const distance = Math.abs(position);
+        const x = position * spacing;
+        const z = -distance * 175;
+        const angle = -position * 34;
+        const transform = `translate3d(${x}px, 0, ${z}px) rotateY(${angle}deg)`;
+
+        card.style.setProperty('--card-transform', transform);
+        card.style.transform = transform;
+        card.style.setProperty('--card-opacity', distance < 0.5 ? '1' : distance < 1.6 ? '0.5' : '0.08');
+        card.style.setProperty('--card-blur', distance < 0.5 ? '0px' : distance < 1.6 ? '1.2px' : '3px');
+        card.style.zIndex = String(10 - Math.round(distance));
+      });
+
+      updateProjectUI();
+    }
+
+    function moveToProject(index) {
+      const nextIndex = wrapProject(index);
+      activeProject = nextIndex;
+
+      if (mobileLayout.matches || reduceMotion.matches) {
+        const card = projectCards[nextIndex];
+        const left = card.offsetLeft - (workCarousel.clientWidth - card.clientWidth) / 2;
+
+        workCarousel.scrollTo({
+          left,
+          behavior: reduceMotion.matches ? 'auto' : 'smooth'
+        });
+      } else {
+        const baseRotation = -nextIndex * projectStep;
+        const turns = Math.round((ringRotation - baseRotation) / 360);
+
+        ringRotation = baseRotation + turns * 360;
+      }
+
+      renderProjectRing();
+    }
+
+    workPrev.addEventListener('click', () => moveToProject(activeProject - 1));
+    workNext.addEventListener('click', () => moveToProject(activeProject + 1));
+
+    workCarousel.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        moveToProject(activeProject - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        moveToProject(activeProject + 1);
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        moveToProject(0);
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        moveToProject(projectCards.length - 1);
+      }
+    });
+
+    workCarousel.addEventListener('pointerdown', event => {
+      if (mobileLayout.matches || reduceMotion.matches || event.target.closest('a, button')) return;
+
+      dragging = true;
+      dragged = false;
+      dragStartX = event.clientX;
+      dragStartRotation = ringRotation;
+
+      workCarousel.setPointerCapture(event.pointerId);
+    });
+
+    workCarousel.addEventListener('pointermove', event => {
+      if (!dragging) return;
+
+      const distance = event.clientX - dragStartX;
+
+      if (Math.abs(distance) > 5) dragged = true;
+
+      ringRotation = dragStartRotation + distance * 0.2;
+      activeProject = wrapProject(Math.round(-ringRotation / projectStep));
+
+      renderProjectRing();
+    });
+
+    function finishDrag(event) {
+      if (!dragging) return;
+
+      dragging = false;
+
+      if (workCarousel.hasPointerCapture(event.pointerId)) {
+        workCarousel.releasePointerCapture(event.pointerId);
+      }
+
+      moveToProject(activeProject);
+    }
+
+    workCarousel.addEventListener('pointerup', finishDrag);
+    workCarousel.addEventListener('pointercancel', finishDrag);
+
+    workCarousel.addEventListener('click', event => {
+      if (dragged) {
+        event.preventDefault();
+        event.stopPropagation();
+        dragged = false;
+      }
+    }, true);
+
+    workCarousel.addEventListener('wheel', event => {
+      if (mobileLayout.matches || reduceMotion.matches) return;
+
+      ringRotation -= clamp(event.deltaY, -100, 100) * 0.4;
+      activeProject = wrapProject(Math.round(-ringRotation / projectStep));
+
+      renderProjectRing();
+      clearTimeout(wheelSnapTimer);
+
+      wheelSnapTimer = setTimeout(() => moveToProject(activeProject), 120);
+    }, { passive: true });
+
+    workCarousel.addEventListener('scroll', () => {
+      if (!mobileLayout.matches) return;
+
+      clearTimeout(mobileScrollTimer);
+
+      mobileScrollTimer = setTimeout(() => {
+        const center = workCarousel.scrollLeft + workCarousel.clientWidth / 2;
+        let closest = 0;
+        let closestDistance = Infinity;
+
+        projectCards.forEach((card, index) => {
+          const cardCenter = card.offsetLeft + card.clientWidth / 2;
+          const distance = Math.abs(center - cardCenter);
+
+          if (distance < closestDistance) {
+            closestDistance = distance;
+            closest = index;
+          }
+        });
+
+        activeProject = closest;
+        updateProjectUI();
+      }, 70);
+    }, { passive: true });
+
+    mobileLayout.addEventListener('change', () => {
+      ringRotation = -activeProject * projectStep;
+      renderProjectRing();
+      requestUnfold();
+    });
+
+    window.addEventListener('resize', renderProjectRing);
+    renderProjectRing();
+
+    window.__PORTFOLIO_3D__ = {
+      get activeProject() {
+        return activeProject;
+      },
+      get ringRotation() {
+        return ringRotation;
+      },
+      get serviceUnfold() {
+        return servicesGrid.style.getPropertyValue('--unfold');
+      }
+    };
+
+    window.__SCENE_READY__ = true;
   </script>
 </body>
 </html>
